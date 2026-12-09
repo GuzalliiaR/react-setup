@@ -1,12 +1,53 @@
-export default function SearchBar() {
+import { useState, type SubmitEvent } from 'react';
+import type { SearchInput, Units } from '../../types/weather.ts';
+
+interface SearchBarProps {
+  onSubmit: (input: SearchInput) => void;
+}
+
+export default function SearchBar(props: SearchBarProps) {
+  const { onSubmit } = props;
+
+  const [query, setQuery] = useState('');
+  const [unit, setUnit] = useState<Units>('metric');
+  const [err, setErr] = useState('');
+
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (query.trim() === '') {
+      setErr('Enter the location name');
+    } else {
+      onSubmit({ query: query.trim(), unit });
+      setErr('');
+    }
+  }
+
   return (
-    <section>
-      <input type="text" />
-      <button type="button">Search</button>
-      <select name="units" id="units" aria-label="Units">
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        aria-label="Input query"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      <p>{err}</p>
+      <button type="submit">Search</button>
+      <select
+        name="unit"
+        id="units"
+        aria-label="Units"
+        value={unit}
+        onChange={(e) => {
+          const value = e.target.value;
+          if (value === 'metric' || value === 'imperial') {
+            setUnit(value);
+          }
+        }}
+      >
         <option value="metric">Metric (°C)</option>
         <option value="imperial">Imperial (°F)</option>
       </select>
-    </section>
+    </form>
   );
 }
