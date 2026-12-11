@@ -16,3 +16,20 @@
 - **Concepts explained:** Разница между черновиком формы в дочернем компоненте и подтверждённым состоянием поиска в родителе; устранение `as` через сужение типа (type guard).
 - **Skills used:** /review
 - **TODO:** Удалить временный `console.log(searchInput)` в `App.tsx` при подключении запроса; опционально рендерить ошибку валидации в `SearchBar` по условию с `role="alert"`; разобрать точку выбора по `useEffect` и загрузке данных (Feature 3 и Feature 6).
+
+## 2026-12-10 — Выбор стратегии очистки `useEffect` (`AbortController`) для загрузки данных (Feature 3, Feature 6)
+
+- **Did:** Подготовлен каркас `SearchResult` и заглушка `WeatherCard`, добавлено состояние `searchStatus` в `App.tsx`; принято решение по стратегии cleanup в `useEffect`.
+- **Options considered:** Вариант A — флаг отмены в замыкании (`ignore`), Вариант B — `AbortController`, Вариант C — комбинация `AbortController` и флага (критерии: поведение в `StrictMode`, защита от гонки запросов, исключение обновлений после размонтирования и ложных ошибок, тестируемость; чтение: `docs/hooks.md` → Basic Hooks `useEffect`).
+- **Decision & justification:** Вариант B (`AbortController`) — позволяет физически прерывать ненужные и устаревшие HTTP-запросы при `StrictMode` и гонке запросов, уменьшая нагрузку на сеть; `AbortError` обрабатывается в `catch`, и подход соответствует реальной практике (аналогично работе под капотом библиотек запросов).
+- **Concepts explained:** Проектирование API-модуля и разделение статуса загрузки, данных погоды и сообщения об ошибке в состоянии поиска.
+- **TODO:** Реализовать API-модуль (например, `src/api/weather.ts`), подключить `useEffect` с `AbortController` в `App.tsx`, передать данные и ошибку в `SearchResult` и `WeatherCard`, убрать `console.log(searchInput)`.
+
+## 2026-12-11 — Реализация API-слоя, загрузки через `useEffect` и `WeatherCard` (Feature 3, часть Feature 6)
+
+- **Did:** Реализован модуль `src/api/fetchWeather.ts` (Geocoding + Forecast Open-Meteo с `AbortSignal`, типы в `src/types/api.ts`), подключён `useEffect` с `AbortController` в `App.tsx`, реализованы `SearchResult` (индикатор загрузки, ошибка с `role="alert"`, отображение результата) и `WeatherCard` (с `src/utils/weatherCode.ts`), убрано нарушение инкапсуляции через единый колбэк `onClear` в `App.tsx`. Пройдены `pnpm lint`, `pnpm format`, `pnpm build`.
+- **Options considered:** Отмена и игнорирование ответов только через `AbortError` против `controller.signal.aborted`; передача сеттеров состояния в `SearchBar` против единого колбэка `onClear` в `App` (чтение: `docs/hooks.md` → `useEffect`).
+- **Decision & justification:** Инкапсулирован сброс поиска в `onClear` внутри `App` (со сбросом `searchInput.query`, чтобы гарантированно отменять активный `useEffect`); по формату `SavedLocation` выбран вариант хранить в `tempC` температуру в единицах исходного запроса, а единицы измерения указывать в `units` без пересчёта.
+- **Concepts explained:** Инкапсуляция состояния поиска в родителе, связь `onClear` с отменой активного эффекта, назначение поля `fetchedAt` в модели `SavedLocation`, корректная семантика `<td>` в таблицах.
+- **Skills used:** /review
+- **TODO:** Спроектировать экшены редьюсера для `SavedLocation` и схему refetch через `useEffect` (Feature 4 и Feature 6); разобрать точку выбора по кастомному хуку `useLocalStorage` (Feature 5).

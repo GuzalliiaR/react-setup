@@ -3,10 +3,11 @@ import type { SearchInput, Units } from '../../types/weather.ts';
 
 interface SearchBarProps {
   onSubmit: (input: SearchInput) => void;
+  onClear: () => void;
 }
 
 export default function SearchBar(props: SearchBarProps) {
-  const { onSubmit } = props;
+  const { onSubmit, onClear } = props;
 
   const [query, setQuery] = useState('');
   const [unit, setUnit] = useState<Units>('metric');
@@ -17,6 +18,7 @@ export default function SearchBar(props: SearchBarProps) {
 
     if (query.trim() === '') {
       setErr('Enter the location name');
+      onClear();
     } else {
       onSubmit({ query: query.trim(), unit });
       setErr('');
@@ -31,7 +33,7 @@ export default function SearchBar(props: SearchBarProps) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
-      <p>{err}</p>
+      {err !== '' && <p role="alert">{err}</p>}
       <button type="submit">Search</button>
       <select
         name="unit"
