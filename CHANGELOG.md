@@ -33,3 +33,12 @@
 - **Concepts explained:** Инкапсуляция состояния поиска в родителе, связь `onClear` с отменой активного эффекта, назначение поля `fetchedAt` в модели `SavedLocation`, корректная семантика `<td>` в таблицах.
 - **Skills used:** /review
 - **TODO:** Спроектировать экшены редьюсера для `SavedLocation` и схему refetch через `useEffect` (Feature 4 и Feature 6); разобрать точку выбора по кастомному хуку `useLocalStorage` (Feature 5).
+
+## 2026-12-11 — Выбор архитектуры CSS-стилей (CSS Modules + глобальные базовые стили)
+
+- **Did:** Определена структура стилизации приложения: создан глобальный [`src/index.css`](src/index.css) со сбросом и CSS-переменными, подключённый в [`src/main.tsx`](src/main.tsx); локальные `*.module.css` будут размещаться в папках компонентов.
+- **Options considered:** Общие централизованные `.css`-файлы, обычные `.css` в папке каждого компонента (`ComponentName.css`) и CSS Modules (`ComponentName.module.css`) с общим глобальным `.css` (критерии: защита от пересечения имён классов, переиспользование общих токенов, удобство поддержки и тестирование поведения в RTL; чтение: `docs/TASK.md`, `docs/README.md`, документация Vite по CSS и CSS Modules).
+- **Decision & justification:** CSS Modules (`Name.module.css` в папке каждого компонента) + один общий глобальный CSS для сброса и переменных — потому что нужна автоматическая изоляция стилей без ручных префиксов.
+- **Concepts explained:** Разница между глобальной областью видимости обычного `.css` и локальной генерацией уникальных имён классов в `.module.css`, частые ошибки (теги и kebab-case в CSS Modules).
+- **Skills used:** /options, /explain, /log-decision
+- **TODO:** Добавить `*.module.css` для `App`, `SearchBar`, `SearchResult` и `WeatherCard`; вернуться к задаче по экшенам редьюсера `SavedLocation` и `useLocalStorage`.
