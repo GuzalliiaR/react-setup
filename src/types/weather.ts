@@ -1,3 +1,5 @@
+import type { WeatherResult } from './api';
+
 export type Units = 'metric' | 'imperial';
 
 export type Status = 'idle' | 'loading' | 'success' | 'error';
@@ -17,3 +19,7 @@ export interface SavedLocation {
   status: Status;
   error?: string;
 }
+
+export type ActionLocation =
+  | { type: 'add_location'; newLocation: WeatherResult }
+  | { type: 'remove_location'; id: string; units: Units };

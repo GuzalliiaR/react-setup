@@ -1,12 +1,14 @@
 import getWeatherDescription from '../../utils/weatherCode.ts';
-import type { WeatherResult } from '../../types/api';
+import type { WeatherResult } from '../../types/api.ts';
 import styles from './WeatherCard.module.css';
+import { Button } from '../Button/Button.tsx';
 
 interface WeatherCardProps {
   weather: WeatherResult;
+  onSaveLocation: () => void;
 }
 
-export default function WeatherCard({ weather }: WeatherCardProps) {
+export default function WeatherCard({ weather, onSaveLocation }: WeatherCardProps) {
   const { name, country, time, weatherCode, weatherParameters } = weather;
   const { description, icon } = getWeatherDescription(weatherCode);
 
@@ -31,7 +33,6 @@ export default function WeatherCard({ weather }: WeatherCardProps) {
           </span>
         </div>
       </header>
-
       <table className={styles.table}>
         <thead>
           <tr>
@@ -50,6 +51,7 @@ export default function WeatherCard({ weather }: WeatherCardProps) {
           ))}
         </tbody>
       </table>
+      <Button className={styles.btnSaveLocation} onClick={onSaveLocation} />
     </article>
   );
 }

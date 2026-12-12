@@ -24,7 +24,7 @@
   --space-6: 2rem; /*32px - отступ для main*/
 
   --shadow-card: 0 4px 16px rgba(22, 32, 42, 0.08);
-  --shadow-btn: 4px 10px 20px rgba(37, 99, 235, 0.5);
+  --shadow-btn: 4px 8px 15px rgba(37, 99, 235, 0.5);
   --shadow-btn-active: 2px 5px 10px rgba(37, 99, 235, 0.8);
 }
 
@@ -76,4 +76,26 @@ input:focus-visible,
 select:focus,
 select:focus-visible {
   outline: none;
+}
+
+button {
+  background-color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  color: var(--color-surface-muted);
+  box-shadow: var(--shadow-btn);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+button:active {
+  transform: scale(0.85);
+  box-shadow: var(--shadow-btn-active);
 }

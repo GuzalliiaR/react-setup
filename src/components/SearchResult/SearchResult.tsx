@@ -7,10 +7,11 @@ interface SearchResultProps {
   status: Status;
   weather: WeatherResult | null;
   errorMessage: string | null;
+  onSaveLocation: () => void;
 }
 
 export default function SearchResult(props: SearchResultProps) {
-  const { status, weather, errorMessage } = props;
+  const { status, weather, errorMessage, onSaveLocation } = props;
 
   function renderSearchResult() {
     if (status === 'idle') {
@@ -30,7 +31,7 @@ export default function SearchResult(props: SearchResultProps) {
     }
 
     if (status === 'success' && weather !== null) {
-      return <WeatherCard weather={weather} />;
+      return <WeatherCard weather={weather} onSaveLocation={onSaveLocation} />;
     }
 
     return null;

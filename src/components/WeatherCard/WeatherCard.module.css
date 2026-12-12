@@ -5,13 +5,16 @@
   background-color: var(--color-surface);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .headerCard {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  margin-bottom: var(--space-4);
 }
 
 .headerCard h2 {
@@ -63,4 +66,9 @@
 
 .table tbody tr:not(:last-child) td {
   border-bottom: 1px solid var(--color-border);
+}
+
+.btnSaveLocation {
+  padding: var(--space-1) var(--space-2);
+  font-weight: 500;
 }
