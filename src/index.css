@@ -1,28 +1,31 @@
 :root {
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --color-bg: #f4f7fb;
-  --color-surface: #ffffff;
-  --color-surface-muted: #eef3f9;
-  --color-border: #d5dfec;
-  --color-text: #16202a;
-  --color-text-muted: #526375;
+  --color-bg: #f4f7fb; /* фон всей страницы */
+  --color-surface: #ffffff; /* фон для карточек, форм и других основных блоков поверх фона страницы */
+  --color-surface-muted: #eef3f9; /*для второстепенных областей (например, шапки таблицы, неактивных или выделенных зон внутри карточки)*/
+  --color-border: #d5dfec; /* мягкий цвет тонких рамок */
+  --color-text: #16202a; /* цвет основного текста */
+  --color-text-muted: #526375; /* для второстепенных подписей (время, заголовки столбцов, вспомогательный текст) */
 
-  --color-primary: #1d6fe8;
-  --color-primary-hover: #155bc4;
-  --color-error: #c62828;
-  --color-error-bg: #fdecec;
+  --color-primary: #1d6fe8; /* основной акцентный синий цвет для главных действий (например, кнопки отправки поиска) и состояний фокуса */
+  --color-primary-hover: #155bc4; /* более тёмный оттенок синего для состояния наведения (:hover) у акцентных кнопок */
+  --color-error: #c62828; /* насыщенный красный цвет текста для сообщений об ошибках и валидации */
+  --color-error-bg: #fdecec; /* светло-розовый фон для контейнера с ошибкой, чтобы красный текст оставался читаемым.*/
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
+  --radius-sm: 6px; /* скругление для компактных элементов (input, select, button, теги) */
+  --radius-md: 12px; /* выраженное скругление для крупных контейнеров (карточек погоды и секций). */
 
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
+  --space-1: 0.25rem; /*4px - минимальный зазор (например, между иконкой и текстом)*/
+  --space-2: 0.5rem; /*8px - небольшой отступ (между полями формы или ячейками)*/
+  --space-3: 0.75rem; /*12px - средний отступ (внутренние отступы инпутов и кнопок)*/
+  --space-4: 1rem; /*16px - базовый отступ (внутри карточек и между соседними элементами).*/
+  --space-5: 1.5rem; /*24px - крупный отступ (для разделения секций страницы и отступов основного контейнера)*/
+  --space-6: 2rem; /*32px - отступ для main*/
 
   --shadow-card: 0 4px 16px rgba(22, 32, 42, 0.08);
+  --shadow-btn: 4px 10px 20px rgba(37, 99, 235, 0.5);
+  --shadow-btn-active: 2px 5px 10px rgba(37, 99, 235, 0.8);
 }
 
 *,
@@ -41,6 +44,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+main {
+  width: 100%;
+  max-width: 750px;
+  margin-inline: auto;
+  padding-block: var(--space-6);
+  padding-inline: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
 h1,
 h2,
 h3,
@@ -53,4 +68,12 @@ input,
 select {
   font: inherit;
   color: inherit;
+  cursor: pointer;
+}
+
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none;
 }

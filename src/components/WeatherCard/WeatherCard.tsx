@@ -1,5 +1,6 @@
 import getWeatherDescription from '../../utils/weatherCode.ts';
 import type { WeatherResult } from '../../types/api';
+import styles from './WeatherCard.module.css';
 
 interface WeatherCardProps {
   weather: WeatherResult;
@@ -14,19 +15,24 @@ export default function WeatherCard({ weather }: WeatherCardProps) {
   const normalizedTime = `${timePart} ${day}.${month}.${year}`;
 
   return (
-    <article>
-      <header>
-        <h2>
-          {name}, {country}
-        </h2>
-        <time dateTime={time}>Local time: {normalizedTime}</time>
+    <article className={styles.card}>
+      <header className={styles.headerCard}>
         <div>
-          <span aria-hidden="true">{icon}</span>
-          <span>{description}</span>
+          <h2>
+            {name}, {country}
+          </h2>
+          <time dateTime={time}>Local time: {normalizedTime}</time>
+        </div>
+
+        <div className={styles.weatherCode}>
+          <span className={styles.description}>{description}</span>
+          <span aria-hidden="true" className={styles.icon}>
+            {icon}
+          </span>
         </div>
       </header>
 
-      <table>
+      <table className={styles.table}>
         <thead>
           <tr>
             <th scope="col">Parameter</th>
