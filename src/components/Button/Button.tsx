@@ -1,14 +1,15 @@
 interface ButtonProps {
   className: string;
   onClick: () => void;
+  text: string;
 }
 
 export function Button(props: ButtonProps) {
-  const { className, onClick } = props;
+  const { className, onClick, text } = props;
 
   return (
     <button type="button" onClick={onClick} className={className}>
-      Save location
+      {text}
     </button>
   );
 }

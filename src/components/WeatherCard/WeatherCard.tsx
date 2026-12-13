@@ -51,7 +51,7 @@ export default function WeatherCard({ weather, onSaveLocation }: WeatherCardProp
           ))}
         </tbody>
       </table>
-      <Button className={styles.btnSaveLocation} onClick={onSaveLocation} />
+      <Button className={styles.btnSaveLocation} onClick={onSaveLocation} text="Save location" />
     </article>
   );
 }
