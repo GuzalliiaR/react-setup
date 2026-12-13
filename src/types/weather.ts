@@ -22,4 +22,7 @@ export interface SavedLocation {
 
 export type ActionLocation =
   | { type: 'add_location'; newLocation: WeatherResult }
-  | { type: 'remove_location'; id: string; units: Units };
+  | { type: 'remove_location'; id: string; units: Units }
+  | { type: 'refetch_loading'; id: string; units: Units }
+  | { type: 'refetch_success'; newLocation: SavedLocation }
+  | { type: 'refetch_error'; id: string; units: Units; error: string };

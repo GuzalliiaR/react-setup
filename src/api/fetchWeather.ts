@@ -1,4 +1,4 @@
-import type { SearchInput, Units } from '../types/weather.ts';
+import type { SavedLocation, SearchInput, Units } from '../types/weather.ts';
 import type {
   GeocodingLocation,
   ResponseGeocoding,
@@ -84,5 +84,25 @@ export async function fetchWeather(
     ],
     units: unit,
     fetchedAt: Date.now(),
+  };
+}
+
+export async function refetchWeather(
+  savedLocation: SavedLocation,
+  signal?: AbortSignal,
+): Promise<SavedLocation> {
+  const { latitude, longitude, units } = savedLocation;
+
+  const forecast = await fetchForecast(units, latitude, longitude, signal);
+
+  return {
+    ...savedLocation,
+    status: 'success',
+    error: undefined,
+    weather: {
+      tempC: Math.round(forecast.current.temperature_2m),
+      code: forecast.current.weather_code,
+      fetchedAt: Date.now(),
+    },
   };
 }

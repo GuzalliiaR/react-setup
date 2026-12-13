@@ -10,13 +10,12 @@ import { useReducer } from 'react';
 import { useWeatherSearch } from './hooks/useWeatherSearch.ts';
 import SearchBar from './components/SearchBar/SearchBar.tsx';
 import SearchResult from './components/SearchResult/SearchResult.tsx';
+import SavedLocations from './components/SavedLocations/SavedLocations.tsx';
 import { locationsReducer } from './reducers/locationsReducer.ts';
 
 export function App() {
   const { setSearchInput, searchStatus, weather, errorMessage, onClear } = useWeatherSearch();
   const [locations, dispatch] = useReducer(locationsReducer, []);
-
-  console.log(locations);
 
   function onSaveLocation() {
     if (!weather) return;
@@ -33,6 +32,7 @@ export function App() {
         errorMessage={errorMessage}
         onSaveLocation={onSaveLocation}
       />
+      <SavedLocations locations={locations} dispatch={dispatch} />
     </main>
   );
 }

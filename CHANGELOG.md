@@ -42,3 +42,12 @@
 - **Concepts explained:** Разница между глобальной областью видимости обычного `.css` и локальной генерацией уникальных имён классов в `.module.css`, частые ошибки (теги и kebab-case в CSS Modules).
 - **Skills used:** /options, /explain, /log-decision
 - **TODO:** Добавить `*.module.css` для `App`, `SearchBar`, `SearchResult` и `WeatherCard`; вернуться к задаче по экшенам редьюсера `SavedLocation` и `useLocalStorage`.
+
+## 2026-12-13 — Реализация списка сохранённых локаций, редьюсера и per-item refetch (Feature 4, Feature 6)
+
+- **Did:** Реализован чистый редьюсер `src/reducers/locationsReducer.ts` (`add_location`, `remove_location`, `refetch_loading`, `refetch_success`, `refetch_error`), добавлена функция `refetchWeather` в `src/api/fetchWeather.ts`, созданы компоненты `SavedLocations` и `SavedLocationItem`, логика обновления карточки вынесена в кастомный хук `src/hooks/useLocationRefetch.ts`, логика поиска в `App.tsx` вынесена в `src/hooks/useWeatherSearch.ts`. Проверки `pnpm lint`, `pnpm format` и `pnpm build` пройдены с 0 ошибок и 0 предупреждений.
+- **Options considered:** Размещение `useEffect` для refetch в общем контейнере (`App` / `SavedLocations`) против изоляции эффекта внутри каждой карточки `SavedLocationItem` с отдельным `AbortController`; обработка дубликатов по `id` против пары `id` + `units` (чтение: `docs/hooks.md` → `useReducer`, `useEffect`).
+- **Decision & justification:** Изолированный `useEffect` (в хуке `useLocationRefetch`) для каждой карточки `SavedLocationItem` и `refetchWeather` поверх `fetchForecast` — повторный клик отменяет только предыдущий запрос этой же карточки, а разные карточки обновляются параллельно; дубликаты проверяются по паре `id` и `units`.
+- **Concepts explained:** Контракт редьюсера `(state, action) => newState` и иммутабельность; правило `react/exhaustive-deps` в `useEffect`; булева логика фильтрации по двум полям.
+- **Skills used:** /explain, /review
+- **TODO:** Выбрать границу кастомного хука `useLocalStorage` (Feature 5) и реализовать сохранение/восстановление списка локаций; затем перейти к `ErrorBoundary` (Feature 7) и тестированию (Feature 8).
