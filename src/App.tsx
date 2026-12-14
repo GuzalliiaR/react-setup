@@ -6,8 +6,8 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-import { useReducer } from 'react';
 import { useWeatherSearch } from './hooks/useWeatherSearch.ts';
+import { useLocalStorage } from './hooks/useLocalStorage.ts';
 import SearchBar from './components/SearchBar/SearchBar.tsx';
 import SearchResult from './components/SearchResult/SearchResult.tsx';
 import SavedLocations from './components/SavedLocations/SavedLocations.tsx';
@@ -15,7 +15,7 @@ import { locationsReducer } from './reducers/locationsReducer.ts';
 
 export function App() {
   const { setSearchInput, searchStatus, weather, errorMessage, onClear } = useWeatherSearch();
-  const [locations, dispatch] = useReducer(locationsReducer, []);
+  const [locations, dispatch] = useLocalStorage('saved_locations', locationsReducer, []);
 
   function onSaveLocation() {
     if (!weather) return;

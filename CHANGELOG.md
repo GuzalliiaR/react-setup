@@ -51,3 +51,20 @@
 - **Concepts explained:** Контракт редьюсера `(state, action) => newState` и иммутабельность; правило `react/exhaustive-deps` в `useEffect`; булева логика фильтрации по двум полям.
 - **Skills used:** /explain, /review
 - **TODO:** Выбрать границу кастомного хука `useLocalStorage` (Feature 5) и реализовать сохранение/восстановление списка локаций; затем перейти к `ErrorBoundary` (Feature 7) и тестированию (Feature 8).
+
+## 2026-12-14 — Выбор границы кастомного хука `useLocalStorage` (Feature 5)
+
+- **Did:** Принято решение по архитектуре персистентности списка сохранённых локаций в `localStorage`.
+- **Options considered:** Вариант A — универсальный хук `useLocalStorage<T>(key, initialValue)` с интерфейсом `useState` (требует синхронизации с `useReducer` в `App`); Вариант B — специализированный хук поверх `useReducer` с ленивой инициализацией и синхронизацией `localStorage` (критерии: переиспользование, обработка ошибок `localStorage`, тестируемость в изоляции, единый источник правды без перезаписи при старте; чтение: `docs/hooks.md` → Custom Hooks).
+- **Decision & justification:** Вариант B — специализированный хук поверх `useReducer`, так как в приложении не требуется переиспользование этого хука для других типов состояний, а такой подход даёт единый источник правды через ленивую инициализацию (`init`) без дублирования состояния и лишней связки в `App`.
+- **Concepts explained:** Разница между `useState`-подобным хуком и хуком-обёрткой над `useReducer` (ленивый третий аргумент `init` в `useReducer` и единый источник правды).
+- **TODO:** Реализовать кастомный хук `useLocalStorage` поверх `useReducer` (с безопасным `JSON.parse`/`JSON.stringify`, сбросом зависшего `'loading'` при чтении и обработкой ошибок), подключить его в `App.tsx`; затем разобрать дизайн `ErrorBoundary` (Feature 7) и стратегию тестирования (Feature 8).
+
+## 2026-12-14 — Реализация `useLocalStorage` и завершение персистентности (Feature 5)
+
+- **Did:** Реализован кастомный хук `src/hooks/useLocalStorage.ts` поверх `useReducer` (ленивая инициализация `init`, проверка `Array.isArray`, обработка ошибок `localStorage` в `try/catch`, сохранение в `useEffect`) и подключён в `src/App.tsx`. Проверки `pnpm lint`, `pnpm format` и `pnpm build` пройдены с 0 ошибок и 0 предупреждений.
+- **Options considered:** Поведение при восстановлении карточки со статусом `'loading'` из `localStorage`: сброс `'loading'` в `'idle'` при инициализации против сохранения `'loading'` с автоматическим повторным запросом через `useLocationRefetch` (чтение: `docs/hooks.md` → Custom Hooks, `useReducer`).
+- **Decision & justification:** Оставить восстановление сохранённого статуса `'loading'` с автоперезапуском через `useLocationRefetch` — удобно как «докачка» прерванного обновления после перезагрузки страницы; защита от битых данных и не-массивов реализована через `Array.isArray` в `init`.
+- **Concepts explained:** Разница между утверждением типа `as T` и рантайм-проверкой `Array.isArray`, поведение `'loading'` при перезагрузке, включение `key` в зависимости `useEffect` по `react/exhaustive-deps`.
+- **Skills used:** /review
+- **TODO:** Разобрать точку выбора по дизайну `ErrorBoundary` (Feature 7: расположение границы, fallback UI, восстановление, логирование и тестовая кнопка); затем определить стратегию тестирования (Feature 8).
