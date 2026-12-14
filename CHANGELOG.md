@@ -85,3 +85,11 @@
 - **Decision & justification:** Подтверждена реализация выбранной архитектуры (обёртка вокруг `App`, сброс ошибки по `Try again`, выброс ошибки при рендере через локальное состояние в `ErrorTrigger`).
 - **Concepts explained:** Проверка покрытия `ErrorBoundary` отдельно от `src/main.tsx` (исключённого из coverage в `vite.config.ts`).
 - **TODO:** Определить стратегию тестирования (Feature 8: какие поведения тестировать, как мокать сеть — Vitest mocks или MSW, проверка покрытия `statements >= 80%`) и написать юнит-тесты.
+
+## 2026-12-14 — Выбор стратегии тестирования (Feature 8)
+
+- **Did:** Определена стратегия юнит- и интеграционного тестирования приложения на Vitest + React Testing Library.
+- **Options considered:** Граница между пользовательским поведением и деталями реализации; способ мокирования сети: Вариант A — Vitest mocks (`vi.spyOn` / `vi.mock`) против Вариант B — MSW (Mock Service Worker) (критерии: тестируемость слоя `fetch`, простота имитации ошибок/задержек/`AbortSignal`, минимальность настройки в стартере; чтение: `docs/README.md` → Vitest, React Testing Library).
+- **Decision & justification:** Вариант A — Vitest mocks, так как это не требует установки сторонних библиотек (`msw`) в стартер и позволяет максимально просто имитировать ошибки сети, задержки загрузки и отмену через `AbortSignal`; тестировать поведение (`locationsReducer`, `useLocalStorage`, `fetchWeather`, компоненты и интеграцию `SearchBar`, `WeatherCard`, `SavedLocations`, `App`, `ErrorBoundary`, `ErrorTrigger`) без проверки деталей реализации (классы CSS-модулей, внутренние переменные состояния, вызовы `useState`, обёрточные теги).
+- **Concepts explained:** Разделение пользовательского поведения (доступные роли, видимые состояния загрузки/ошибки, переходы редьюсера) и деталей реализации.
+- **TODO:** Написать тесты (заменив стартовый дымовой тест в `src/App.test.tsx` и добавив тесты для редьюсера, хуков, API и компонентов), проверить покрытие через `pnpm coverage` (`statements >= 80%`, `branches/functions/lines >= 50%`) и прогнать `pnpm lint`, `pnpm format`, `pnpm build`.
