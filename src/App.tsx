@@ -11,6 +11,7 @@ import { useLocalStorage } from './hooks/useLocalStorage.ts';
 import SearchBar from './components/SearchBar/SearchBar.tsx';
 import SearchResult from './components/SearchResult/SearchResult.tsx';
 import SavedLocations from './components/SavedLocations/SavedLocations.tsx';
+import { ErrorTrigger } from './components/Button/ErrorTrigger.tsx';
 import { locationsReducer } from './reducers/locationsReducer.ts';
 
 export function App() {
@@ -33,6 +34,7 @@ export function App() {
         onSaveLocation={onSaveLocation}
       />
       <SavedLocations locations={locations} dispatch={dispatch} />
+      <ErrorTrigger />
     </main>
   );
 }

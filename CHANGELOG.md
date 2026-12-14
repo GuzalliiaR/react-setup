@@ -68,3 +68,20 @@
 - **Concepts explained:** Разница между утверждением типа `as T` и рантайм-проверкой `Array.isArray`, поведение `'loading'` при перезагрузке, включение `key` в зависимости `useEffect` по `react/exhaustive-deps`.
 - **Skills used:** /review
 - **TODO:** Разобрать точку выбора по дизайну `ErrorBoundary` (Feature 7: расположение границы, fallback UI, восстановление, логирование и тестовая кнопка); затем определить стратегию тестирования (Feature 8).
+
+## 2026-12-14 — Выбор дизайна `ErrorBoundary` (Feature 7)
+
+- **Did:** Разобрана механика работы `ErrorBoundary` (`getDerivedStateFromError` и `componentDidCatch`) и принято решение по его архитектуре.
+- **Options considered:** Размещение границы вокруг всего `App` против оборачивания отдельных секций интерфейса; состав fallback UI и способ восстановления; размещение тестовой кнопки и логирование (критерии: доступность интерфейса при сбое, восстановление без перезагрузки вкладки, перехват ошибок рендеринга и логирование; чтение: `docs/README.md` → React — Error Boundary).
+- **Decision & justification:** Обернуть всё `App` в `ErrorBoundary` для защиты всего интерфейса от пустого экрана; в fallback показывать понятное сообщение и кнопку «Try again» для сброса ошибки; тестовую кнопку разместить внизу `App` перед `</main>` (меняет состояние для выброса ошибки при рендере); в `componentDidCatch` логировать `error` и `errorInfo.componentStack` через `console.error`.
+- **Concepts explained:** Разделение ответственности `getDerivedStateFromError` (обновление состояния для fallback) и `componentDidCatch` (логирование/отчёты); почему `ErrorBoundary` ловит только ошибки рендеринга дочернего дерева, а не прямые `throw` в `onClick`.
+- **Skills used:** /explain
+- **TODO:** Реализовать классовый компонент `ErrorBoundary`, обернуть им `App`, добавить тестовый триггер ошибки рендеринга и проверить восстановление; затем разобрать стратегию тестирования (Feature 8).
+
+## 2026-12-14 — Реализация `ErrorBoundary` и тестового триггера ошибки (Feature 7)
+
+- **Did:** Реализован классовый компонент `src/components/ErrorBoundary/ErrorBoundary.tsx` (с `getDerivedStateFromError`, `componentDidCatch`, fallback UI с `role="alert"` и кнопкой восстановления `Try again`), добавлен тестовый триггер `src/components/Button/ErrorTrigger.tsx` в `src/App.tsx`, приложение `App` обёрнуто в `ErrorBoundary` в `src/main.tsx`. Проверки `pnpm lint`, `pnpm format` и `pnpm build` пройдены с 0 ошибок и 0 предупреждений.
+- **Options considered:** Все решения по дизайну границы, fallback UI, восстановлению и триггеру приняты на предыдущем шаге (`docs/README.md` → React — Error Boundary).
+- **Decision & justification:** Подтверждена реализация выбранной архитектуры (обёртка вокруг `App`, сброс ошибки по `Try again`, выброс ошибки при рендере через локальное состояние в `ErrorTrigger`).
+- **Concepts explained:** Проверка покрытия `ErrorBoundary` отдельно от `src/main.tsx` (исключённого из coverage в `vite.config.ts`).
+- **TODO:** Определить стратегию тестирования (Feature 8: какие поведения тестировать, как мокать сеть — Vitest mocks или MSW, проверка покрытия `statements >= 80%`) и написать юнит-тесты.
