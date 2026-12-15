@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { fetchWeather, refetchWeather } from './fetchWeather.ts';
-import type { ResponseForecast, ResponseGeocoding } from '../types/api.ts';
+import type { ResponseForecast, ResponseGeocoding, WeatherResult } from '../types/api.ts';
 import type { SavedLocation } from '../types/weather.ts';
 
 const mockGeocodingResponse: ResponseGeocoding = {
@@ -55,6 +55,47 @@ const mockSavedLocation: SavedLocation = {
   weather: { tempC: -10, code: 1, fetchedAt: 1000000 },
 };
 
+const mockWeatherResult: WeatherResult = {
+  id: '524901',
+  name: 'Moscow',
+  country: 'Russia',
+  latitude: 55.75204,
+  longitude: 37.61781,
+  time: '2026-12-14T16:30',
+  weatherCode: 71,
+  weatherParameters: [
+    { id: 'temperature', label: 'Temperature', value: -4, unit: '°C' },
+    { id: 'humidity', label: 'Relative humidity', value: 92, unit: '%' },
+    { id: 'wind speed', label: 'Wind speed', value: 2.48, unit: 'm/s' },
+  ],
+  units: 'metric',
+  fetchedAt: 1797255720582,
+};
+
+const mockWeatherResultF: WeatherResult = {
+  id: '524901',
+  name: 'Moscow',
+  country: 'Russia',
+  latitude: 55.75204,
+  longitude: 37.61781,
+  time: '2026-12-14T16:30',
+  weatherCode: 71,
+  weatherParameters: [
+    { id: 'temperature', label: 'Temperature', value: 24, unit: '°F' },
+    { id: 'humidity', label: 'Relative humidity', value: 92, unit: '%' },
+    { id: 'wind speed', label: 'Wind speed', value: 5.6, unit: 'mp/h' },
+  ],
+  units: 'imperial',
+  fetchedAt: 1797255720582,
+};
+
+function mockSuccessfulFetch(forecast: ResponseForecast = mockForecastResponse) {
+  return vi
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(createMockResponse(mockGeocodingResponse))
+    .mockResolvedValueOnce(createMockResponse(forecast));
+}
+
 function createMockResponse(
   data: ResponseGeocoding | ResponseForecast | null,
   ok = true,
@@ -67,170 +108,131 @@ function createMockResponse(
   } as unknown as Response;
 }
 
-describe('weatherApi (fetchWeather, refetchWeather)', () => {
-  const fixedTimestamp = 1797255720582;
+const fixedTimestamp = 1797255720582;
 
-  beforeEach(() => {
-    vi.spyOn(Date, 'now').mockReturnValue(fixedTimestamp);
+beforeEach(() => {
+  vi.spyOn(Date, 'now').mockReturnValue(fixedTimestamp);
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('fetchWeather - реализация успешных запросов', () => {
+  it('запрашивает геокодинг и прогноз, формирует точные URL и собирает WeatherResult', async () => {
+    const fetchSpy = mockSuccessfulFetch();
+
+    const resultWeather = await fetchWeather({ query: '  Moscow  ', unit: 'metric' });
+
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(fetchSpy).toHaveBeenNthCalledWith(
+      1,
+      'https://geocoding-api.open-meteo.com/v1/search?name=Moscow&count=1&language=en&format=json',
+      { signal: undefined },
+    );
+    expect(fetchSpy).toHaveBeenNthCalledWith(
+      2,
+      'https://api.open-meteo.com/v1/forecast?latitude=55.75204&longitude=37.61781&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&temperature_unit=celsius&wind_speed_unit=ms&timezone=auto',
+      { signal: undefined },
+    );
+    expect(resultWeather).toEqual(mockWeatherResult);
   });
 
-  afterEach(() => {
-    vi.restoreAllMocks();
+  it('при выборе unit: "imperial" в запросе погоды передает "fahrenheit" и "mph"', async () => {
+    const fetchSpy = mockSuccessfulFetch(mockForecastResponseF);
+
+    const resultWeather = await fetchWeather({ query: 'Moscow  ', unit: 'imperial' });
+
+    expect(fetchSpy).toHaveBeenNthCalledWith(
+      2,
+      `https://api.open-meteo.com/v1/forecast?latitude=55.75204&longitude=37.61781&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto`,
+      { signal: undefined },
+    );
+    expect(resultWeather).toEqual(mockWeatherResultF);
   });
 
-  describe('fetchWeather', () => {
-    it('успешно запрашивает геокодинг и прогноз, формирует точные URL и собирает WeatherResult', async () => {
-      const fetchSpy = vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(createMockResponse(mockGeocodingResponse))
-        .mockResolvedValueOnce(createMockResponse(mockForecastResponse));
+  it('передача AbortSignal в оба сетевых запроса', async () => {
+    const controller = new AbortController();
+    const fetchSpy = mockSuccessfulFetch();
 
-      const resultWeather = await fetchWeather({ query: '  Moscow  ', unit: 'metric' });
+    await fetchWeather({ query: 'Moscow', unit: 'metric' }, controller.signal);
 
-      expect(fetchSpy).toHaveBeenCalledTimes(2);
-      expect(fetchSpy).toHaveBeenNthCalledWith(
-        1,
-        'https://geocoding-api.open-meteo.com/v1/search?name=Moscow&count=1&language=en&format=json',
-        { signal: undefined },
-      );
-      expect(fetchSpy).toHaveBeenNthCalledWith(
-        2,
-        'https://api.open-meteo.com/v1/forecast?latitude=55.75204&longitude=37.61781&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&temperature_unit=celsius&wind_speed_unit=ms&timezone=auto',
-        { signal: undefined },
-      );
-      expect(resultWeather).toEqual({
-        id: '524901',
-        name: 'Moscow',
-        country: 'Russia',
-        latitude: 55.75204,
-        longitude: 37.61781,
-        time: '2026-12-14T16:30',
-        weatherCode: 71,
-        weatherParameters: [
-          { id: 'temperature', label: 'Temperature', value: -4, unit: '°C' },
-          { id: 'humidity', label: 'Relative humidity', value: 92, unit: '%' },
-          { id: 'wind speed', label: 'Wind speed', value: 2.48, unit: 'm/s' },
-        ],
-        units: 'metric',
+    expect(fetchSpy).toHaveBeenNthCalledWith(1, expect.any(String), {
+      signal: controller.signal,
+    });
+    expect(fetchSpy).toHaveBeenNthCalledWith(2, expect.any(String), {
+      signal: controller.signal,
+    });
+  });
+});
+
+describe('fetchWeather - обработка ошибок', () => {
+  it('выбрасывает ошибку HTTP при падении ответа в fetchLocation', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(createMockResponse(null, false, 500));
+    const promise = fetchWeather({ query: 'Moscow', unit: 'metric' });
+
+    await expect(promise).rejects.toThrow('Geocoding error: 500');
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('выбрасывает ошибку "City not found" если в ответе fetchLocation отсутствует поле results', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(createMockResponse({ results: [] }));
+    const promise = fetchWeather({ query: 'koklcrew', unit: 'metric' });
+
+    await expect(promise).rejects.toThrow('City not found');
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('выбрасывает ошибку HTTP при падении ответа в fetchForecast', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(createMockResponse(mockGeocodingResponse))
+      .mockResolvedValueOnce(createMockResponse(null, false, 500));
+    const promise = fetchWeather({ query: 'Moscow', unit: 'metric' });
+
+    await expect(promise).rejects.toThrow('Forecast error: 500');
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('refetchWeather', () => {
+  it('успешно обновляет weather для локации, ставит status: success, очищает error и пробрасывает signal', async () => {
+    const controller = new AbortController();
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(createMockResponse(mockForecastResponse));
+
+    const updatedWeather = await refetchWeather(mockSavedLocation, controller.signal);
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).toHaveBeenCalledWith(
+      'https://api.open-meteo.com/v1/forecast?latitude=55.75204&longitude=37.61781&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&temperature_unit=celsius&wind_speed_unit=ms&timezone=auto',
+      { signal: controller.signal },
+    );
+
+    expect(updatedWeather).toEqual({
+      ...mockSavedLocation,
+      status: 'success',
+      error: undefined,
+      weather: {
+        tempC: -4,
+        code: 71,
         fetchedAt: fixedTimestamp,
-      });
-    });
-
-    it('при выборе unit: "imperial" в запросе погоды передает "fahrenheit" и "mph"', async () => {
-      const fetchSpy = vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(createMockResponse(mockGeocodingResponse))
-        .mockResolvedValueOnce(createMockResponse(mockForecastResponseF));
-
-      const resultWeather = await fetchWeather({ query: 'Moscow  ', unit: 'imperial' });
-
-      expect(fetchSpy).toHaveBeenNthCalledWith(
-        2,
-        `https://api.open-meteo.com/v1/forecast?latitude=55.75204&longitude=37.61781&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto`,
-        { signal: undefined },
-      );
-      expect(resultWeather).toEqual({
-        id: '524901',
-        name: 'Moscow',
-        country: 'Russia',
-        latitude: 55.75204,
-        longitude: 37.61781,
-        time: '2026-12-14T16:30',
-        weatherCode: 71,
-        weatherParameters: [
-          { id: 'temperature', label: 'Temperature', value: 24, unit: '°F' },
-          { id: 'humidity', label: 'Relative humidity', value: 92, unit: '%' },
-          { id: 'wind speed', label: 'Wind speed', value: 5.6, unit: 'mp/h' },
-        ],
-        units: 'imperial',
-        fetchedAt: fixedTimestamp,
-      });
-    });
-
-    it('передача AbortSignal в оба сетевых запроса', async () => {
-      const controller = new AbortController();
-      const fetchSpy = vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(createMockResponse(mockGeocodingResponse))
-        .mockResolvedValueOnce(createMockResponse(mockForecastResponse));
-
-      await fetchWeather({ query: 'Moscow', unit: 'metric' }, controller.signal);
-
-      expect(fetchSpy).toHaveBeenNthCalledWith(1, expect.any(String), {
-        signal: controller.signal,
-      });
-      expect(fetchSpy).toHaveBeenNthCalledWith(2, expect.any(String), {
-        signal: controller.signal,
-      });
-    });
-
-    it('выбрасывает ошибку HTTP при падении ответа в fetchLocation', async () => {
-      const fetchSpy = vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(createMockResponse(null, false, 500));
-      const promise = fetchWeather({ query: 'Moscow', unit: 'metric' });
-
-      await expect(promise).rejects.toThrow('Geocoding error: 500');
-      expect(fetchSpy).toHaveBeenCalledTimes(1);
-    });
-
-    it('выбрасывает ошибку "City not found" если в ответе fetchLocation отсутствует поле results', async () => {
-      const fetchSpy = vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(createMockResponse({ results: [] }));
-      const promise = fetchWeather({ query: 'koklcrew', unit: 'metric' });
-
-      await expect(promise).rejects.toThrow('City not found');
-      expect(fetchSpy).toHaveBeenCalledTimes(1);
-    });
-
-    it('выбрасывает ошибку HTTP при падении ответа в fetchForecast', async () => {
-      const fetchSpy = vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(createMockResponse(mockGeocodingResponse))
-        .mockResolvedValueOnce(createMockResponse(null, false, 500));
-      const promise = fetchWeather({ query: 'Moscow', unit: 'metric' });
-
-      await expect(promise).rejects.toThrow('Forecast error: 500');
-      expect(fetchSpy).toHaveBeenCalledTimes(2);
+      },
     });
   });
 
-  describe('refetchWeather', () => {
-    it('успешно обновляет weather для локации, ставит status: success, очищает error и пробрасывает signal', async () => {
-      const controller = new AbortController();
-      const fetchSpy = vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(createMockResponse(mockForecastResponse));
+  it('выбрасывает ошибку HTTP при падении ответа в fetchForecast', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(createMockResponse(null, false, 503));
+    const promise = refetchWeather(mockSavedLocation);
 
-      const updatedWeather = await refetchWeather(mockSavedLocation, controller.signal);
-
-      expect(fetchSpy).toHaveBeenCalledTimes(1);
-      expect(fetchSpy).toHaveBeenCalledWith(
-        'https://api.open-meteo.com/v1/forecast?latitude=55.75204&longitude=37.61781&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&temperature_unit=celsius&wind_speed_unit=ms&timezone=auto',
-        { signal: controller.signal },
-      );
-
-      expect(updatedWeather).toEqual({
-        ...mockSavedLocation,
-        status: 'success',
-        error: undefined,
-        weather: {
-          tempC: -4,
-          code: 71,
-          fetchedAt: fixedTimestamp,
-        },
-      });
-    });
-
-    it('выбрасывает ошибку HTTP при падении ответа в fetchForecast', async () => {
-      const fetchSpy = vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(createMockResponse(null, false, 503));
-      const promise = refetchWeather(mockSavedLocation);
-
-      await expect(promise).rejects.toThrow('Forecast error: 503');
-      expect(fetchSpy).toHaveBeenCalledTimes(1);
-    });
+    await expect(promise).rejects.toThrow('Forecast error: 503');
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 });
