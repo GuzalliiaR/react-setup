@@ -1,0 +1,8 @@
+.aside {
+  width: 100%;
+}
+
+.listItem {
+  width: 100%;
+  margin-bottom: var(--space-4);
+}

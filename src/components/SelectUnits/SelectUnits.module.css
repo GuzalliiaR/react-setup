@@ -1,0 +1,20 @@
+.units {
+  appearance: none;
+  padding: var(--space-2) 2.25rem var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  background-image: url('../../assets/arrow-down.svg');
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+
+.units option {
+  background-color: var(--color-surface);
+}
+
+.units:focus {
+  border-color: var(--color-primary);
+}

@@ -6,15 +6,35 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+import { useWeatherSearch } from './hooks/useWeatherSearch.ts';
+import { useLocalStorage } from './hooks/useLocalStorage.ts';
+import SearchBar from './components/SearchBar/SearchBar.tsx';
+import SearchResult from './components/SearchResult/SearchResult.tsx';
+import SavedLocations from './components/SavedLocations/SavedLocations.tsx';
+import { ErrorTrigger } from './components/Button/ErrorTrigger.tsx';
+import { locationsReducer } from './reducers/locationsReducer.ts';
+
 export function App() {
+  const { setSearchInput, searchStatus, weather, errorMessage, onClear } = useWeatherSearch();
+  const [locations, dispatch] = useLocalStorage('saved_locations', locationsReducer, []);
+
+  function onSaveLocation() {
+    if (!weather) return;
+    dispatch({ type: 'add_location', newLocation: weather });
+  }
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Weather Dashboard</h1>
+      <SearchBar onSubmit={setSearchInput} onClear={onClear} />
+      <SearchResult
+        status={searchStatus}
+        weather={weather}
+        errorMessage={errorMessage}
+        onSaveLocation={onSaveLocation}
+      />
+      <SavedLocations locations={locations} dispatch={dispatch} />
+      <ErrorTrigger />
     </main>
   );
 }
