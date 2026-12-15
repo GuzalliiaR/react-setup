@@ -93,3 +93,12 @@
 - **Decision & justification:** Вариант A — Vitest mocks, так как это не требует установки сторонних библиотек (`msw`) в стартер и позволяет максимально просто имитировать ошибки сети, задержки загрузки и отмену через `AbortSignal`; тестировать поведение (`locationsReducer`, `useLocalStorage`, `fetchWeather`, компоненты и интеграцию `SearchBar`, `WeatherCard`, `SavedLocations`, `App`, `ErrorBoundary`, `ErrorTrigger`) без проверки деталей реализации (классы CSS-модулей, внутренние переменные состояния, вызовы `useState`, обёрточные теги).
 - **Concepts explained:** Разделение пользовательского поведения (доступные роли, видимые состояния загрузки/ошибки, переходы редьюсера) и деталей реализации.
 - **TODO:** Написать тесты (заменив стартовый дымовой тест в `src/App.test.tsx` и добавив тесты для редьюсера, хуков, API и компонентов), проверить покрытие через `pnpm coverage` (`statements >= 80%`, `branches/functions/lines >= 50%`) и прогнать `pnpm lint`, `pnpm format`, `pnpm build`.
+
+## 2026-12-15 — Реализация юнит- и интеграционных тестов (Feature 8)
+
+- **Did:** Написаны 32 теста в 6 файлах: `src/reducers/locationsReducer.test.ts` (7), `src/api/fetchWeather.test.ts` (8), `src/hooks/useLocalStorage.test.ts` (6), `src/components/SearchBar/SearchBar.test.tsx` (3), `src/components/ErrorBoundary/ErrorBoundary.test.tsx` (3) и `src/App.test.tsx` (5). Запущен `pnpm coverage`: все 32 теста проходят, покрытие — `92.04%` statements, `81.39%` branches, `96.22%` functions, `95.06%` lines (порог `>= 80%` выполнен).
+- **Options considered:** Стратегия тестирования (Vitest mocks, проверка пользовательского поведения) выбрана на предыдущем шаге; для `ErrorBoundary` + `ErrorTrigger` и `SearchBar` + `SelectUnits` тесты вынесены в отдельные файлы рядом с компонентами.
+- **Decision & justification:** Реализована выбранная стратегия тестирования с фокусом на пользовательском поведении (`getByRole`, `getByLabelText`, `findBy*`, `userEvent`); устранение предупреждений `oxlint` (`max-lines-per-function` в тестовых `describe`-блоках) отложено на этап рефакторинга.
+- **Concepts explained:** Работа с React Testing Library (`render`, `screen`, `userEvent.setup()`, синхронные `getBy*` против асинхронных `findBy*`, приоритет `getByRole`/`getByLabelText`), чтение отчёта `pnpm coverage`.
+- **Skills used:** /review, /explain, /test-ideas
+- **TODO:** При желании на этапе рефакторинга разбить крупные `describe`-блоки в тестах для устранения предупреждений `oxlint` (`max-lines-per-function`) и выполнить финальную проверку `pnpm lint`, `pnpm format`, `pnpm build`.
