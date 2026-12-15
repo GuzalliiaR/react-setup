@@ -54,26 +54,30 @@ function createMockResponse(
   } as unknown as Response;
 }
 
-describe('App', () => {
-  beforeEach(() => {
-    localStorage.clear();
-  });
+function setupAppTests() {
+  const user = userEvent.setup();
+  render(<App />);
+  const searchInput = screen.getByLabelText(/Input query/iu);
+  const searchButton = screen.getByRole('button', { name: /Search/iu });
 
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
+  return { user, searchInput, searchButton };
+}
 
+beforeEach(() => {
+  localStorage.clear();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('App - функционал поиска', () => {
   it('ищет по названию города информацию о погоде и отображает результат поиска', async () => {
-    const user = userEvent.setup();
+    const { user, searchInput, searchButton } = setupAppTests();
 
     vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(createMockResponse(mockGeocodingResponse))
       .mockResolvedValueOnce(createMockResponse(mockForecastResponse));
-
-    render(<App />);
-
-    const searchInput = screen.getByLabelText(/Input query/iu);
-    const searchButton = screen.getByRole('button', { name: /Search/iu });
 
     await user.type(searchInput, 'Moscow');
     await user.click(searchButton);
@@ -83,32 +87,24 @@ describe('App', () => {
   });
 
   it('если город не найден отображает сообщение "City not found"', async () => {
-    const user = userEvent.setup();
+    const { user, searchInput, searchButton } = setupAppTests();
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(createMockResponse({ results: [] }));
-
-    render(<App />);
-
-    const searchInput = screen.getByLabelText(/Input query/iu);
-    const searchButton = screen.getByRole('button', { name: /Search/iu });
 
     await user.type(searchInput, 'Rejrjlkvdl');
     await user.click(searchButton);
 
     expect(await screen.findByText(/City not found/iu)).toBeInTheDocument();
   });
+});
 
+describe('App - управление сохраненными локациями', () => {
   it('сохраняет найденную локацию в SavedLocations и в localStorage', async () => {
-    const user = userEvent.setup();
+    const { user, searchInput, searchButton } = setupAppTests();
 
     vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(createMockResponse(mockGeocodingResponse))
       .mockResolvedValueOnce(createMockResponse(mockForecastResponse));
-
-    render(<App />);
-
-    const searchInput = screen.getByLabelText(/Input query/iu);
-    const searchButton = screen.getByRole('button', { name: /Search/iu });
 
     await user.type(searchInput, 'Moscow');
     await user.click(searchButton);
@@ -125,10 +121,9 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /Update information/iu })).toBeInTheDocument();
   });
 
-  it('загружает список сохраненных локаций из localStorage при первом рендере страницы и удаляет карточки при клике на кнопку "Remove location"', async () => {
-    const user = userEvent.setup();
+  it('загружает список сохраненных локаций из localStorage при первом рендере страницы и удаляет карточку по кнопке "Remove location"', async () => {
     localStorage.setItem('saved_locations', JSON.stringify([mockSavedLocation]));
-    render(<App />);
+    const { user } = setupAppTests();
 
     expect(screen.getByText(/Moscow/iu)).toBeInTheDocument();
 
@@ -141,12 +136,10 @@ describe('App', () => {
   });
 
   it('обновляет информацию о погоде на сохраненной локации при клике на кнопку "Update information"', async () => {
-    const user = userEvent.setup();
     localStorage.setItem('saved_locations', JSON.stringify([mockSavedLocation]));
+    const { user } = setupAppTests();
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(createMockResponse(mockForecastResponse));
-
-    render(<App />);
 
     const updateButton = screen.getByRole('button', { name: /Update information/iu });
     await user.click(updateButton);
