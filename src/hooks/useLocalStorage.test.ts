@@ -15,17 +15,17 @@ function testReducer(state: string[], action: TestAction): string[] {
   }
 }
 
-describe('useLocalStorage', () => {
-  const STORAGE_KEY = 'test-locations';
+const STORAGE_KEY = 'test-locations';
 
-  beforeEach(() => {
-    localStorage.clear();
-  });
+beforeEach(() => {
+  localStorage.clear();
+});
 
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
+describe('useLocalStorage - чтение и запись', () => {
   it('использует initialValue, если в localStorage пусто, и записывает его при монтировании', () => {
     const initialValue = ['Moscow'];
 
@@ -56,7 +56,9 @@ describe('useLocalStorage', () => {
     expect(result.current[0]).toEqual(['Moscow', 'Berlin']);
     expect(localStorage.getItem(STORAGE_KEY)).toBe(JSON.stringify(['Moscow', 'Berlin']));
   });
+});
 
+describe('useLocalStorage - обработка ошибок хранилища', () => {
   it('возвращает initialValue, если в localStorage лежит битый (невалидный) JSON', () => {
     localStorage.setItem(STORAGE_KEY, '{ broken json [');
     const initialValue = ['DefaultCity'];
