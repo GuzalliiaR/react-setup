@@ -46,129 +46,127 @@ const moscowSavedLocationF: SavedLocation = {
   weather: { tempC: 24, code: 71, fetchedAt: 1797255720582 },
 };
 
-describe('locationsReducer', () => {
-  describe('add_location', () => {
-    it('добавляет новую локацию в пустой список без мутаций', () => {
-      const initialState: SavedLocation[] = [];
-      const newState = locationsReducer(initialState, {
-        type: 'add_location',
-        newLocation: moscowWeatherResult,
-      });
-
-      expect(newState).toHaveLength(1);
-      expect(newState[0]).toEqual(moscowSavedLocation);
-      expect(initialState).toEqual([]);
+describe('locationsReducer - add_location', () => {
+  it('добавляет новую локацию в пустой список без мутаций', () => {
+    const initialState: SavedLocation[] = [];
+    const newState = locationsReducer(initialState, {
+      type: 'add_location',
+      newLocation: moscowWeatherResult,
     });
 
-    it('не добавляет дубликат, если совпадают id и units поля', () => {
-      const initialState: SavedLocation[] = [moscowSavedLocation];
-      const newState = locationsReducer(initialState, {
-        type: 'add_location',
-        newLocation: moscowWeatherResult,
-      });
-
-      expect(newState).toHaveLength(1);
-      expect(newState).toBe(initialState);
-    });
-
-    it('можно добавить новую локацию с тем же id, но иным units', () => {
-      const initialState: SavedLocation[] = [moscowSavedLocation];
-      const newState = locationsReducer(initialState, {
-        type: 'add_location',
-        newLocation: moscowWeatherResultF,
-      });
-
-      expect(newState).toHaveLength(2);
-      expect(newState[1]).toEqual(moscowSavedLocationF);
-    });
+    expect(newState).toHaveLength(1);
+    expect(newState[0]).toEqual(moscowSavedLocation);
+    expect(initialState).toEqual([]);
   });
 
-  describe('remove_location', () => {
-    it('удаляет только карточку с совпадающим id и units', () => {
-      const initialState: SavedLocation[] = [moscowSavedLocation, moscowSavedLocationF];
-      const newState = locationsReducer(initialState, {
-        type: 'remove_location',
-        id: '524901',
-        units: 'imperial',
-      });
-
-      expect(newState).toHaveLength(1);
-      expect(newState[0]).toEqual(moscowSavedLocation);
+  it('не добавляет дубликат, если совпадают id и units поля', () => {
+    const initialState: SavedLocation[] = [moscowSavedLocation];
+    const newState = locationsReducer(initialState, {
+      type: 'add_location',
+      newLocation: moscowWeatherResult,
     });
+
+    expect(newState).toHaveLength(1);
+    expect(newState).toBe(initialState);
   });
 
-  describe('refetch_loading', () => {
-    it('находит карточку по id и units, делает у нее status=loading и error=undefined', () => {
-      const moscowSavedLocationErr: SavedLocation = {
-        ...moscowSavedLocation,
-        status: 'error',
-        error: 'Error message',
-      };
-      const initialState: SavedLocation[] = [moscowSavedLocationErr, moscowSavedLocationF];
-      const snapshot = structuredClone(initialState);
-      const newState = locationsReducer(initialState, {
-        type: 'refetch_loading',
-        id: moscowSavedLocationErr.id,
-        units: moscowSavedLocationErr.units,
-      });
-
-      expect(newState[0]).toEqual({
-        ...moscowSavedLocationErr,
-        status: 'loading',
-        error: undefined,
-      });
-      expect(newState[1]).toBe(moscowSavedLocationF);
-      expect(initialState).toEqual(snapshot);
+  it('можно добавить новую локацию с тем же id, но иным units', () => {
+    const initialState: SavedLocation[] = [moscowSavedLocation];
+    const newState = locationsReducer(initialState, {
+      type: 'add_location',
+      newLocation: moscowWeatherResultF,
     });
+
+    expect(newState).toHaveLength(2);
+    expect(newState[1]).toEqual(moscowSavedLocationF);
   });
+});
 
-  describe('refetch_success', () => {
-    it('находит карточку по id и units, и у нее обновляет weather, ставит статус success и очищает error', () => {
-      const moscowSavedLocationLoading: SavedLocation = {
-        ...moscowSavedLocation,
-        status: 'loading',
-        error: 'Error message',
-      };
-      const initialState: SavedLocation[] = [moscowSavedLocationLoading, moscowSavedLocationF];
-      const snapshot = structuredClone(initialState);
-      const newState = locationsReducer(initialState, {
-        type: 'refetch_success',
-        newLocation: {
-          ...moscowSavedLocationLoading,
-          weather: { tempC: -1, code: 3, fetchedAt: 1797259999999 },
-        },
-      });
+describe('locationsReducer - remove_location', () => {
+  it('удаляет только карточку с совпадающим id и units', () => {
+    const initialState: SavedLocation[] = [moscowSavedLocation, moscowSavedLocationF];
+    const newState = locationsReducer(initialState, {
+      type: 'remove_location',
+      id: '524901',
+      units: 'imperial',
+    });
 
-      expect(newState[0]).toEqual({
+    expect(newState).toHaveLength(1);
+    expect(newState[0]).toEqual(moscowSavedLocation);
+  });
+});
+
+describe('locationsReducer - refetch_loading', () => {
+  it('находит карточку по id и units, делает у нее status=loading и error=undefined', () => {
+    const moscowSavedLocationErr: SavedLocation = {
+      ...moscowSavedLocation,
+      status: 'error',
+      error: 'Error message',
+    };
+    const initialState: SavedLocation[] = [moscowSavedLocationErr, moscowSavedLocationF];
+    const snapshot = structuredClone(initialState);
+    const newState = locationsReducer(initialState, {
+      type: 'refetch_loading',
+      id: moscowSavedLocationErr.id,
+      units: moscowSavedLocationErr.units,
+    });
+
+    expect(newState[0]).toEqual({
+      ...moscowSavedLocationErr,
+      status: 'loading',
+      error: undefined,
+    });
+    expect(newState[1]).toBe(moscowSavedLocationF);
+    expect(initialState).toEqual(snapshot);
+  });
+});
+
+describe('locationsReducer - refetch_success', () => {
+  it('находит карточку по id и units, и у нее обновляет weather, ставит статус success и очищает error', () => {
+    const moscowSavedLocationLoading: SavedLocation = {
+      ...moscowSavedLocation,
+      status: 'loading',
+      error: 'Error message',
+    };
+    const initialState: SavedLocation[] = [moscowSavedLocationLoading, moscowSavedLocationF];
+    const snapshot = structuredClone(initialState);
+    const newState = locationsReducer(initialState, {
+      type: 'refetch_success',
+      newLocation: {
         ...moscowSavedLocationLoading,
         weather: { tempC: -1, code: 3, fetchedAt: 1797259999999 },
-        status: 'success',
-        error: undefined,
-      });
-      expect(newState[1]).toBe(moscowSavedLocationF);
-      expect(initialState).toEqual(snapshot);
+      },
     });
+
+    expect(newState[0]).toEqual({
+      ...moscowSavedLocationLoading,
+      weather: { tempC: -1, code: 3, fetchedAt: 1797259999999 },
+      status: 'success',
+      error: undefined,
+    });
+    expect(newState[1]).toBe(moscowSavedLocationF);
+    expect(initialState).toEqual(snapshot);
   });
+});
 
-  describe('refetch_error', () => {
-    it('находит карточку по id и units, и у нее очищает weather, ставит статус error и записывает текст ошибки', () => {
-      const initialState: SavedLocation[] = [moscowSavedLocation, moscowSavedLocationF];
-      const snapshot = structuredClone(initialState);
-      const newState = locationsReducer(initialState, {
-        type: 'refetch_error',
-        id: moscowSavedLocationF.id,
-        units: moscowSavedLocationF.units,
-        error: 'Failed to fetch',
-      });
-
-      expect(newState[1]).toEqual({
-        ...moscowSavedLocationF,
-        weather: undefined,
-        status: 'error',
-        error: 'Failed to fetch',
-      });
-      expect(newState[0]).toBe(moscowSavedLocation);
-      expect(initialState).toEqual(snapshot);
+describe('locationsReducer - refetch_error', () => {
+  it('находит карточку по id и units, и у нее очищает weather, ставит статус error и записывает текст ошибки', () => {
+    const initialState: SavedLocation[] = [moscowSavedLocation, moscowSavedLocationF];
+    const snapshot = structuredClone(initialState);
+    const newState = locationsReducer(initialState, {
+      type: 'refetch_error',
+      id: moscowSavedLocationF.id,
+      units: moscowSavedLocationF.units,
+      error: 'Failed to fetch',
     });
+
+    expect(newState[1]).toEqual({
+      ...moscowSavedLocationF,
+      weather: undefined,
+      status: 'error',
+      error: 'Failed to fetch',
+    });
+    expect(newState[0]).toBe(moscowSavedLocation);
+    expect(initialState).toEqual(snapshot);
   });
 });
