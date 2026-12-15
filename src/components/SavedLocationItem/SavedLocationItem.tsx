@@ -32,7 +32,7 @@ export default function SavedLocationItem(props: SavedLocationItemProps) {
   useLocationRefetch(savedLocation, dispatch);
 
   return (
-    <article>
+    <article className={styles.article}>
       <h3>{savedLocation.name}</h3>
 
       {savedLocation.status === 'loading' && <p>Updating...</p>}
