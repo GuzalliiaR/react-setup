@@ -1,1 +1,33 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-18 — Выбор роутера
+
+- **Did:** Выбран роутер для приложения (до начала реализации).
+- **Options considered:** React Router vs TanStack Router. Критерии: API (`Outlet`, `params`, `searchParams`), модель загрузки данных, порог входа и сочетаемость со стеком (`docs/router.md`, `docs/TASK.md`).
+- **Decision & justification:** React Router — полностью покрывает требования задачи (`Outlet`, `useParams`, `useSearchParams`), имеет доступную документацию, соответствует предыдущему опыту и не требует лишних затрат времени на строгую типизацию, как в TanStack Router.
+- **Concepts explained:** —
+- **TODO:** Определить режим React Router (Data vs Declarative), схему URL и стратегию тестирования.
+
+## 2026-12-18 — Режим React Router (Data vs Declarative)
+
+- **Did:** Выбран режим работы React Router.
+- **Options considered:** Data mode (loaders/actions) vs Declarative mode (загрузка внутри компонентов). Критерии: размер приложения, место обработки загрузки/ошибок, удобство тестирования (`docs/router.md` — _Getting Started_ и ссылки на data-router).
+- **Decision & justification:** Data mode — несмотря на более высокий порог понимания, этот подход позволяет писать более чистый код без ручного управления загрузкой в `useEffect` и шире применяется в современной разработке.
+- **Concepts explained:** —
+- **TODO:** Определить схему URL (источник правды), а затем стратегию unit- и E2E-тестирования.
+
+## 2026-12-18 — Схема URL (источник правды)
+
+- **Did:** Выбрана схема URL для пагинации, поиска и детального просмотра.
+- **Options considered:** Query-параметры (`?page=2&search=rick`) + вложенный path-параметр (`/character/:id`) vs path-параметры (`/:page/:id`). Критерии: удобство шаринга и закладок, поведение Назад/Вперёд, соответствие видимого состояния URL (`docs/router.md` — _Basic Routing_, _Hooks_).
+- **Decision & justification:** Вариант 1 (`?page=2&search=rick` и вложенный маршрут `/character/:id`) — `params` для идентификации ресурса (`useParams`), а `searchParams` для состояния просмотра (`useSearchParams`); состояние легко восстанавливается из ссылки и логика поддержки остаётся чёткой.
+- **Concepts explained:** Разделение `params` (идентификация ресурса) и `searchParams` (состояние просмотра: пагинация, фильтрация).
+- **TODO:** Спланировать структуру маршрутов, компонентов и состояния; определить стратегию unit- и E2E-тестирования.
+
+## 2026-12-18 — План архитектуры маршрутов и компонентов
+
+- **Did:** Согласован план дерева маршрутов, компонентов, обработки `?page=1` по умолчанию и индикаторов загрузки/ошибок.
+- **Options considered:** Помещение `ItemsList` в `index` vs внутри `CatalogLayout` (с `<EmptyDetail />` в `index: true`); установка `?page=1` через `useEffect` + `setSearchParams` vs `redirect` в `loader`.
+- **Decision & justification:** `CatalogLayout` вынесен в layout-маршрут без `path` и всегда рендерит поиск, `ItemsList`, пагинацию и `<Outlet />`, а в `index: true` передаётся `<EmptyDetail />`, чтобы список оставался рядом с деталями при открытии `character/:id`. Параметр `?page=1` по умолчанию обеспечивается через `redirect` в `loader` каталога во избежание лишнего повторного запроса.
+- **Concepts explained:** Отличие layout-маршрута без `path` от индексного маршрута (`index: true` не может иметь `children`); разница между `useEffect`+`setSearchParams` и `redirect` в `loader`; использование `navigation.location.pathname` для различения загрузки деталей и списка.
+- **TODO:** Установить `react-router`, собрать каркас маршрутизатора (`RootLayout`, `About`, `NotFound`), затем по шагам реализовать каталог, пагинацию/поиск, детали и тесты (unit + E2E после обсуждения стратегии тестирования).
