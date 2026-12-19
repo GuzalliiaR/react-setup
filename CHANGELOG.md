@@ -31,3 +31,12 @@
 - **Decision & justification:** `CatalogLayout` вынесен в layout-маршрут без `path` и всегда рендерит поиск, `ItemsList`, пагинацию и `<Outlet />`, а в `index: true` передаётся `<EmptyDetail />`, чтобы список оставался рядом с деталями при открытии `character/:id`. Параметр `?page=1` по умолчанию обеспечивается через `redirect` в `loader` каталога во избежание лишнего повторного запроса.
 - **Concepts explained:** Отличие layout-маршрута без `path` от индексного маршрута (`index: true` не может иметь `children`); разница между `useEffect`+`setSearchParams` и `redirect` в `loader`; использование `navigation.location.pathname` для различения загрузки деталей и списка.
 - **TODO:** Установить `react-router`, собрать каркас маршрутизатора (`RootLayout`, `About`, `NotFound`), затем по шагам реализовать каталог, пагинацию/поиск, детали и тесты (unit + E2E после обсуждения стратегии тестирования).
+
+## 2026-12-19 — Шаг 1: Статический каркас роутера и ревью
+
+- **Did:** Реализованы [`RootLayout`](src/layouts/RootLayout.tsx), [`About`](src/pages/About/About.tsx), [`NotFound`](src/pages/NotFound/NotFound.tsx), базовый сброс стилей [`index.css`](src/index.css) и экспортируемая конфигурация `routes` в [`App.tsx`](src/App.tsx); пройдены проверки `pnpm format`, `pnpm lint`, `pnpm build` и `pnpm test`.
+- **Options considered:** `NavLink` с `end` vs без `end` для корневого пути при наличии вложенного `/character/:id`.
+- **Decision & justification:** Активность ссылки «List of Characters» в [`RootLayout`](src/layouts/RootLayout.tsx:5) вычисляется явно через `useLocation()` (`isCatalogActive`), чтобы она подсвечивалась и на `/`, и на `/character/:id`, но не на `/about`.
+- **Concepts explained:** Иерархия заголовков (`h1` в шапке и `h2`/`h3` на страницах), экспорт `routes` для переиспользования в `createMemoryRouter` при тестировании.
+- **Skills used:** /review
+- **TODO:** Шаг 2 — типы и API-клиент для Rick & Morty API, `itemsLoader` (с редиректом на `?page=1`), список персонажей и пагинация в `CatalogLayout`.

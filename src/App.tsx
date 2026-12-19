@@ -4,7 +4,7 @@ import CatalogLayout from './layouts/CatalogLayout';
 import About from './pages/About/About';
 import NotFound from './pages/NotFound/NotFound';
 
-const routes: RouteObject[] = [
+export const routes: RouteObject[] = [
   {
     path: '/',
     Component: RootLayout,
