@@ -1,6 +1,7 @@
 import { redirect, useLoaderData, Outlet, type LoaderFunctionArgs } from 'react-router';
 import ItemsList from '../pages/Catalog/ItemsList';
 import Pagination from '../pages/Catalog/Pagination';
+import SearchInput from '../pages/Catalog/SearchInput';
 import { getCharacters } from '../api/characters';
 
 export async function itemsLoader({ request }: LoaderFunctionArgs) {
@@ -26,6 +27,7 @@ export default function CatalogLayout() {
   return (
     <>
       <section>
+        <SearchInput />
         <ItemsList characters={data.results} />
         <Pagination pageInfo={data.info} />
       </section>

@@ -58,3 +58,12 @@
 - **Concepts explained:** Безопасное обновление `URLSearchParams` без мутации, сохранение `<Outlet />` при пустом состоянии списка.
 - **Skills used:** /review
 - **TODO:** Шаг 3 — компонент поиска `SearchInput` (синхронизация с `?search=` и сброс `page` на `1`); Шаг 4 — детальный просмотр `ItemDetail`, ссылки в `ItemsList`, `errorElement` и индикаторы загрузки; затем развилки по unit- и E2E-тестам.
+
+## 2026-12-20 — Шаг 3: Поиск (`SearchInput`)
+
+- **Did:** Реализован [`SearchInput`](src/pages/Catalog/SearchInput.tsx) с формой `onSubmit`, синхронизацией ввода с URL-параметром `search`, удалением пустого `search` и сбросом `page=1`; компонент подключён в [`CatalogLayout`](src/layouts/CatalogLayout.tsx:30). Добавлен `aria-label` для поля ввода.
+- **Options considered:** Запуск поиска по `onSubmit` vs по `onChange` с debounce; синхронизация поля ввода с URL через `useEffect` (запрещено правилом линтера `react/set-state-in-effect`) vs корректировка состояния при рендере (`prevUrlSearch !== urlSearch`) / сброс через `key`.
+- **Decision & justification:** Выбран поиск по `onSubmit` (чтобы не делать лишних запросов на каждую букву) и паттерн корректировки состояния во время рендера (`urlSearch !== prevUrlSearch`) без `useEffect`, чтобы поле всегда соответствовало URL при переходах «Назад»/сбросе и проходило проверку `oxlint`.
+- **Concepts explained:** Синхронизация производного состояния ввода с внешним URL без `useEffect` (избежание каскадных рендеров и правила `react/set-state-in-effect`).
+- **Skills used:** /review
+- **TODO:** Отформатировать [`SearchInput.tsx`](src/pages/Catalog/SearchInput.tsx) (`pnpm format:fix`); Шаг 4 — детальный просмотр (`getCharacterById`, `detailLoader`, ссылки в `ItemsList`, `ItemDetail`, `EmptyDetail`, индикатор загрузки деталей, `errorElement`); затем развилки по стратегии unit- и E2E-тестирования.
