@@ -1,4 +1,6 @@
-import { redirect, useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { redirect, useLoaderData, Outlet, type LoaderFunctionArgs } from 'react-router';
+import ItemsList from '../pages/Catalog/ItemsList';
+import Pagination from '../pages/Catalog/Pagination';
 import { getCharacters } from '../api/characters';
 
 export async function itemsLoader({ request }: LoaderFunctionArgs) {
@@ -20,11 +22,17 @@ export async function itemsLoader({ request }: LoaderFunctionArgs) {
 
 export default function CatalogLayout() {
   const data = useLoaderData<typeof itemsLoader>();
+
   return (
-    <ul>
-      {data.results.map((character) => (
-        <li key={character.id}>{character.name}</li>
-      ))}
-    </ul>
+    <>
+      <section>
+        <ItemsList characters={data.results} />
+        <Pagination pageInfo={data.info} />
+      </section>
+
+      <aside>
+        <Outlet />
+      </aside>
+    </>
   );
 }

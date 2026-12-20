@@ -49,3 +49,12 @@
 - **Concepts explained:** Работа `loader` в Data mode (`LoaderFunctionArgs`, `request.url`, `request.signal`, `params`, `redirect`, `useLoaderData`), причина асинхронного рендера Data Router при наличии `loader` (`HydrateFallback`).
 - **Skills used:** /explain, /debug-coach
 - **TODO:** Доделать третью часть Шага 2 — компоненты `ItemsList`, `Pagination` и `<Outlet />` в `CatalogLayout`, затем перейти к поиску, деталям, `errorElement` и тестам.
+
+## 2026-12-20 — Шаг 2 (часть 2): `ItemsList`, `Pagination` и `<Outlet />`
+
+- **Did:** Реализованы [`ItemsList`](src/pages/Catalog/ItemsList.tsx) и [`Pagination`](src/pages/Catalog/Pagination.tsx), подключены вместе с `<Outlet />` в [`CatalogLayout`](src/layouts/CatalogLayout.tsx); после ревью пустое состояние перенесено внутрь `ItemsList`/`Pagination` без сокрытия `<Outlet />`, устранена мутация `URLSearchParams` в `Pagination`, добавлены семантические теги `<nav aria-label="Pagination">`, `<section>` и `<aside>`. Все проверки (`format`, `lint`, `build`, `test`) пройдены.
+- **Options considered:** Раннее прерывание рендера в `CatalogLayout` при пустом списке vs перенос пустого состояния внутрь `ItemsList` и `Pagination`; мутация `prevParams` в `setSearchParams` vs создание копии `new URLSearchParams(prevParams)`.
+- **Decision & justification:** Пустое состояние обрабатывается локально в [`ItemsList`](src/pages/Catalog/ItemsList.tsx:6) и [`Pagination`](src/pages/Catalog/Pagination.tsx:10), чтобы `<Outlet />` и будущий поиск оставались доступны при пустой выдаче; в `Pagination` создаётся новая копия `URLSearchParams` и используется фолбэк страницы `|| 1`.
+- **Concepts explained:** Безопасное обновление `URLSearchParams` без мутации, сохранение `<Outlet />` при пустом состоянии списка.
+- **Skills used:** /review
+- **TODO:** Шаг 3 — компонент поиска `SearchInput` (синхронизация с `?search=` и сброс `page` на `1`); Шаг 4 — детальный просмотр `ItemDetail`, ссылки в `ItemsList`, `errorElement` и индикаторы загрузки; затем развилки по unit- и E2E-тестам.
