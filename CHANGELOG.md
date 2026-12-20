@@ -40,3 +40,12 @@
 - **Concepts explained:** Иерархия заголовков (`h1` в шапке и `h2`/`h3` на страницах), экспорт `routes` для переиспользования в `createMemoryRouter` при тестировании.
 - **Skills used:** /review
 - **TODO:** Шаг 2 — типы и API-клиент для Rick & Morty API, `itemsLoader` (с редиректом на `?page=1`), список персонажей и пагинация в `CatalogLayout`.
+
+## 2026-12-19 — Шаг 2 (часть 1): Типы, API-клиент и `itemsLoader`
+
+- **Did:** Добавлены типы в [`character.ts`](src/types/character.ts), функция `getCharacters` в [`characters.ts`](src/api/characters.ts), `itemsLoader` и черновой рендер списка в [`CatalogLayout.tsx`](src/layouts/CatalogLayout.tsx), подключён layout-маршрут с `loader` в [`App.tsx`](src/App.tsx); затем исправлены чтение query-параметра `search`, валидация `page` (`Number.isInteger` и `> 0`), нормализация 404 от API как пустого результата и асинхронный smoke-тест в [`App.test.tsx`](src/App.test.tsx).
+- **Options considered:** Описание всех полей `Character` из API vs только используемых в UI полей.
+- **Decision & justification:** В [`character.ts`](src/types/character.ts) описаны поля `Character`, необходимые для отображения списка и карточки деталей (структурная типизация TypeScript безопасно игнорирует лишние поля ответа).
+- **Concepts explained:** Работа `loader` в Data mode (`LoaderFunctionArgs`, `request.url`, `request.signal`, `params`, `redirect`, `useLoaderData`), причина асинхронного рендера Data Router при наличии `loader` (`HydrateFallback`).
+- **Skills used:** /explain, /debug-coach
+- **TODO:** Доделать третью часть Шага 2 — компоненты `ItemsList`, `Pagination` и `<Outlet />` в `CatalogLayout`, затем перейти к поиску, деталям, `errorElement` и тестам.

@@ -1,15 +1,23 @@
 import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router';
 import RootLayout from './layouts/RootLayout';
-import CatalogLayout from './layouts/CatalogLayout';
+import CatalogLayout, { itemsLoader } from './layouts/CatalogLayout';
 import About from './pages/About/About';
 import NotFound from './pages/NotFound/NotFound';
+import ItemDetail from './pages/Catalog/ItemDetail';
 
 export const routes: RouteObject[] = [
   {
     path: '/',
     Component: RootLayout,
     children: [
-      { index: true, Component: CatalogLayout },
+      {
+        Component: CatalogLayout,
+        loader: itemsLoader,
+        children: [
+          { index: true, Component: null },
+          { path: 'character/:id', Component: ItemDetail },
+        ],
+      },
       { path: 'about', Component: About },
       { path: '*', Component: NotFound },
     ],
