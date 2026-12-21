@@ -1,4 +1,4 @@
-import { useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { useLoaderData, useNavigate, useLocation, type LoaderFunctionArgs } from 'react-router';
 import { getCharacterById } from '../../api/characters';
 import type { Character } from '../../types/character';
 
@@ -14,6 +14,8 @@ export async function detailLoader({ request, params }: LoaderFunctionArgs): Pro
 
 export default function ItemDetail() {
   const data = useLoaderData<typeof detailLoader>();
+  const { search } = useLocation();
+  const navigate = useNavigate();
 
   return (
     <article>
@@ -23,7 +25,11 @@ export default function ItemDetail() {
       <p>Species: {data.species}</p>
       <p>Type: {data.type || '-'}</p>
       <p>Gender: {data.gender}</p>
-      <img src={data.image} alt="" />
+      <img src={data.image} alt={data.name} />
+
+      <button type="button" onClick={() => navigate(`/${search}`)}>
+        Close detail
+      </button>
     </article>
   );
 }
