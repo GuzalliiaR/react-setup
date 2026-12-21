@@ -67,3 +67,18 @@
 - **Concepts explained:** Синхронизация производного состояния ввода с внешним URL без `useEffect` (избежание каскадных рендеров и правила `react/set-state-in-effect`).
 - **Skills used:** /review
 - **TODO:** Отформатировать [`SearchInput.tsx`](src/pages/Catalog/SearchInput.tsx) (`pnpm format:fix`); Шаг 4 — детальный просмотр (`getCharacterById`, `detailLoader`, ссылки в `ItemsList`, `ItemDetail`, `EmptyDetail`, индикатор загрузки деталей, `errorElement`); затем развилки по стратегии unit- и E2E-тестирования.
+
+## 2026-12-21 — Шаг 4: Детальный просмотр, индикаторы загрузки и обработка ошибок
+
+- **Did:**
+  - В [`characters.ts`](src/api/characters.ts) добавлена функция `getCharacterById` (при `404` бросает `Response`).
+  - В [`ItemDetail.tsx`](src/pages/Catalog/ItemDetail.tsx) добавлен `detailLoader` (с валидацией `id`), карточка персонажа и кнопка закрытия через `useNavigate` + `useLocation().search`.
+  - В [`ItemsList.tsx`](src/pages/Catalog/ItemsList.tsx) и [`itemsList.module.css`](src/pages/Catalog/itemsList.module.css) добавлены ссылки `Link` на `/character/:id` с сохранением query-параметров и подсветкой активного элемента через `useParams()`.
+  - В [`CatalogLayout.tsx`](src/layouts/CatalogLayout.tsx) разделены индикаторы загрузки списка (`isListLoading`) и панели деталей (`isDetailLoading`) через сравнение `navigation.location` с `useLocation()`.
+  - Создан [`RouteError.tsx`](src/components/RouteError.tsx) (`useRouteError`, `isRouteErrorResponse`) и подключён как `ErrorBoundary` в [`App.tsx`](src/App.tsx) для корневого маршрута и `character/:id`.
+  - Пройдены проверки `pnpm format`, `pnpm lint`, `pnpm build`, `pnpm test`.
+- **Options considered:** Отслеживание загрузки только по `navigation.location.pathname` vs сравнение `navigation.location` с текущим `useLocation()`; размещение `ErrorBoundary` только на корневом маршруте vs также на дочернем `character/:id`.
+- **Decision & justification:** Сравнение `navigation.location` с `useLocation()` разделяет перезагрузку списка при смене `search` от открытия/смены `/character/:id`; `ErrorBoundary: RouteError` подключён и на `character/:id`, чтобы ошибка одного персонажа отображалась в `<aside>`, не скрывая список, и на `RootLayout` для общих ошибок.
+- **Concepts explained:** Обработка ошибок маршрутизации (`ErrorBoundary`, `useRouteError`, `isRouteErrorResponse`), различение `Response` и `Error`.
+- **Skills used:** /review, /explain
+- **TODO:** Определить стратегию unit-тестирования (Vitest/RTL + мок сети) и область/структуру E2E-тестов (Playwright), затем написать тесты и довести стили/финальную полировку.

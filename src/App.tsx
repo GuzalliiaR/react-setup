@@ -4,18 +4,25 @@ import CatalogLayout, { itemsLoader } from './layouts/CatalogLayout';
 import About from './pages/About/About';
 import NotFound from './pages/NotFound/NotFound';
 import ItemDetail, { detailLoader } from './pages/Catalog/ItemDetail';
+import RouteError from './components/RouteError';
 
 export const routes: RouteObject[] = [
   {
     path: '/',
     Component: RootLayout,
+    ErrorBoundary: RouteError,
     children: [
       {
         Component: CatalogLayout,
         loader: itemsLoader,
         children: [
           { index: true, Component: null },
-          { path: 'character/:id', Component: ItemDetail, loader: detailLoader },
+          {
+            path: 'character/:id',
+            Component: ItemDetail,
+            loader: detailLoader,
+            ErrorBoundary: RouteError,
+          },
         ],
       },
       { path: 'about', Component: About },
