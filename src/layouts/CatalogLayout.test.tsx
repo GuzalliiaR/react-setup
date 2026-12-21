@@ -31,7 +31,7 @@ describe('itemsLoader', () => {
     expect(result).toBeInstanceOf(Response);
     const response = result as Response;
     expect(response.status).toBe(302);
-    expect(response.headers.get('Location')).toBe('/?search=rick&page=1');
+    expect(response.headers.get('Location')).toBe('?search=rick&page=1');
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -41,7 +41,7 @@ describe('itemsLoader', () => {
     for (const invalidPage of ['0', '-2', 'abc', '1.5']) {
       const result = await itemsLoader(createLoaderArgs(`http://localhost/?page=${invalidPage}`));
       expect(result).toBeInstanceOf(Response);
-      expect((result as Response).headers.get('Location')).toBe('/?page=1');
+      expect((result as Response).headers.get('Location')).toBe('?page=1');
     }
 
     expect(fetchSpy).not.toHaveBeenCalled();
