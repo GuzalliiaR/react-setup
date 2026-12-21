@@ -1,4 +1,11 @@
-import { redirect, useLoaderData, Outlet, type LoaderFunctionArgs } from 'react-router';
+import {
+  redirect,
+  useLoaderData,
+  Outlet,
+  useNavigation,
+  useLocation,
+  type LoaderFunctionArgs,
+} from 'react-router';
 import ItemsList from '../pages/Catalog/ItemsList';
 import Pagination from '../pages/Catalog/Pagination';
 import SearchInput from '../pages/Catalog/SearchInput';
@@ -23,18 +30,34 @@ export async function itemsLoader({ request }: LoaderFunctionArgs) {
 
 export default function CatalogLayout() {
   const data = useLoaderData<typeof itemsLoader>();
+  const navigation = useNavigation();
+  const locationCurrent = useLocation();
+
+  const isDetailLoading =
+    navigation.state === 'loading' &&
+    navigation.location.pathname.startsWith('/character/') &&
+    navigation.location.pathname !== locationCurrent.pathname;
+  const isListLoading =
+    navigation.state === 'loading' &&
+    (navigation.location.pathname === '/' ||
+      navigation.location.pathname.startsWith('/character/')) &&
+    navigation.location.search !== locationCurrent.search;
 
   return (
     <>
       <section>
         <SearchInput />
-        <ItemsList characters={data.results} />
-        <Pagination pageInfo={data.info} />
+        {isListLoading ? (
+          <p>Loading the list...</p>
+        ) : (
+          <>
+            <ItemsList characters={data.results} />
+            <Pagination pageInfo={data.info} />
+          </>
+        )}
       </section>
 
-      <aside>
-        <Outlet />
-      </aside>
+      <aside>{isDetailLoading ? <p>Loading character information...</p> : <Outlet />}</aside>
     </>
   );
 }
