@@ -21,7 +21,7 @@ export async function itemsLoader({ request }: LoaderFunctionArgs) {
 
   if (!isValidPage) {
     url.searchParams.set('page', '1');
-    return redirect(url.pathname + url.search);
+    return redirect(`?${url.searchParams.toString()}`);
   }
 
   const characters = await getCharacters({ page, name }, request.signal);
