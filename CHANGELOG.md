@@ -82,3 +82,15 @@
 - **Concepts explained:** Обработка ошибок маршрутизации (`ErrorBoundary`, `useRouteError`, `isRouteErrorResponse`), различение `Response` и `Error`.
 - **Skills used:** /review, /explain
 - **TODO:** Определить стратегию unit-тестирования (Vitest/RTL + мок сети) и область/структуру E2E-тестов (Playwright), затем написать тесты и довести стили/финальную полировку.
+
+## 2026-12-21 — Стратегия unit/RTL-тестирования и мокирования сети
+
+- **Did:** Определены границы unit/интеграционных тестов и способ мокинга сетевых запросов.
+- **Options considered:**
+  - Покрытие unit/RTL vs E2E (`docs/README.md` → Vitest / RTL / Playwright).
+  - Мокинг сети: `vi.spyOn(globalThis, 'fetch')` vs `vi.mock` API-модуля vs MSW.
+- **Decision & justification:**
+  - На Vitest + RTL вынесены быстрые и детерминированные проверки: `itemsLoader`/`detailLoader`, интеграция роутов через `createMemoryRouter`, `Pagination`, `SearchInput`, `ItemDetail`, `RouteError`, `About` и `NotFound`; в Playwright E2E остаются 3–4 сквозных пользовательских пути на собранном приложении.
+  - Для мока сети выбран `vi.spyOn(globalThis, 'fetch')`, так как не требует новых пакетов, сохраняет реальную цепочку `loader → api → fetch → response.json()` и позволяет легко моделировать статусы 200/404/500, ошибки сети и задержки загрузки.
+- **Concepts explained:** —
+- **TODO:** Написать unit/RTL-тесты (проверить `pnpm test` и `pnpm coverage`), затем определить область и структуру E2E-тестов (Playwright) и реализовать их.
