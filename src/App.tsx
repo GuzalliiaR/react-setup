@@ -3,7 +3,7 @@ import RootLayout from './layouts/RootLayout';
 import CatalogLayout, { itemsLoader } from './layouts/CatalogLayout';
 import About from './pages/About/About';
 import NotFound from './pages/NotFound/NotFound';
-import ItemDetail from './pages/Catalog/ItemDetail';
+import ItemDetail, { detailLoader } from './pages/Catalog/ItemDetail';
 
 export const routes: RouteObject[] = [
   {
@@ -15,7 +15,7 @@ export const routes: RouteObject[] = [
         loader: itemsLoader,
         children: [
           { index: true, Component: null },
-          { path: 'character/:id', Component: ItemDetail },
+          { path: 'character/:id', Component: ItemDetail, loader: detailLoader },
         ],
       },
       { path: 'about', Component: About },

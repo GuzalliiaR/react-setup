@@ -54,3 +54,9 @@ select {
 a {
   color: inherit;
 }
+
+main {
+  display: flex;
+  flex-direction: row;
+  column-gap: 20px;
+}

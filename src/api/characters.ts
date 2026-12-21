@@ -1,4 +1,4 @@
-import type { Characters } from '../types/character';
+import type { Characters, Character } from '../types/character';
 
 export interface CharactersQuery {
   page: string;
@@ -29,4 +29,17 @@ export async function getCharacters(
 
   const characters: Characters = await response.json();
   return characters;
+}
+
+export async function getCharacterById(id: number, signal?: AbortSignal): Promise<Character> {
+  const response = await fetch(`https://rickandmortyapi.com/api/character/${id}`, { signal });
+
+  if (response.status === 404) {
+    throw new Response('The character was not found.', { status: 404 });
+  }
+
+  if (!response.ok) throw new Error(`Error HTTP: ${response.status}.`);
+
+  const character: Character = await response.json();
+  return character;
 }
