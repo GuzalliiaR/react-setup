@@ -1,20 +1,40 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Character Catalog here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router';
+import RootLayout from './layouts/RootLayout';
+import CatalogLayout, { itemsLoader } from './layouts/CatalogLayout';
+import About from './pages/About/About';
+import NotFound from './pages/NotFound/NotFound';
+import ItemDetail, { detailLoader } from './pages/Catalog/ItemDetail';
+import RouteError from './components/RouteError';
+
+export const routes: RouteObject[] = [
+  {
+    path: '/',
+    Component: RootLayout,
+    ErrorBoundary: RouteError,
+    children: [
+      {
+        Component: CatalogLayout,
+        loader: itemsLoader,
+        children: [
+          { index: true, Component: null },
+          {
+            path: 'character/:id',
+            Component: ItemDetail,
+            loader: detailLoader,
+            ErrorBoundary: RouteError,
+          },
+        ],
+      },
+      { path: 'about', Component: About },
+      { path: '*', Component: NotFound },
+    ],
+  },
+];
+
+const router = createBrowserRouter(routes, {
+  basename: import.meta.env.BASE_URL,
+});
+
 export function App() {
-  return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
-  );
+  return <RouterProvider router={router} />;
 }
