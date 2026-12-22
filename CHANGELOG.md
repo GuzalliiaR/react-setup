@@ -94,3 +94,36 @@
   - Для мока сети выбран `vi.spyOn(globalThis, 'fetch')`, так как не требует новых пакетов, сохраняет реальную цепочку `loader → api → fetch → response.json()` и позволяет легко моделировать статусы 200/404/500, ошибки сети и задержки загрузки.
 - **Concepts explained:** —
 - **TODO:** Написать unit/RTL-тесты (проверить `pnpm test` и `pnpm coverage`), затем определить область и структуру E2E-тестов (Playwright) и реализовать их.
+
+## 2026-12-22 — Шаг 5 (часть 1): Unit/RTL-тесты (Feature 8) и настройка `basename` для деплоя
+
+- **Did:**
+  - Написаны unit- и интеграционные тесты (9 файлов, 29 тестов) для [`characters.ts`](src/api/characters.test.ts), [`CatalogLayout.tsx`](src/layouts/CatalogLayout.test.tsx), [`ItemDetail.tsx`](src/pages/Catalog/ItemDetail.test.tsx), [`Pagination.tsx`](src/pages/Catalog/Pagination.test.tsx), [`SearchInput.tsx`](src/pages/Catalog/SearchInput.test.tsx), [`RouteError.tsx`](src/components/RouteError.test.tsx), [`About.tsx`](src/pages/About/About.test.tsx), [`NotFound.tsx`](src/pages/NotFound/NotFound.test.tsx) и маршрутов приложения в [`App.test.tsx`](src/App.test.tsx).
+  - Пройдено покрытие `pnpm coverage`: Statements 96.96%, Branches 93.54%, Functions 95.83%, Lines 98.92% (все пороги ≥ 80% / 50% выполнены).
+  - Для корректного деплоя на GitHub Pages в подпапку `/react-setup/routing/` в [`App.tsx`](src/App.tsx:35) задан `basename: import.meta.env.BASE_URL`, а в [`CatalogLayout.tsx`](src/layouts/CatalogLayout.tsx:24) редирект `itemsLoader` переведён на относительный query (`redirect(\`?\${url.searchParams.toString()}\`)`) без дублирования `basename`.
+- **Options considered:** Устранение двух предупреждений `oxlint` (`no-throw-literal` в [`RouteError.test.tsx`](src/components/RouteError.test.tsx:61), `max-lines-per-function` в [`App.test.tsx`](src/App.test.tsx:73)) и доработка покрытия веток загрузки/пустого списка vs закрытие Feature 8 в текущем виде.
+- **Decision & justification:** Студентка решила не вносить правки ради двух некритичных предупреждений линтера и дополнительных веток, так как все 29 тестов проходят и покрытие существенно превышает требуемые пороги.
+- **Concepts explained:** Взаимодействие `basename` в `createBrowserRouter` и `redirect(...)` в `loader`, настройка `vite build --base=...` и GitHub Pages SPA fallback (`404.html`).
+- **Skills used:** /review
+- **TODO:** Определить область и структуру E2E-тестов (Playwright — Feature 9) и реализовать их в `e2e/`.
+
+## 2026-12-22 — Стратегия E2E-тестирования (Playwright)
+
+- **Did:** Определены пользовательские сценарии, перехват сети и структура спецификаций для E2E-тестов.
+- **Options considered:**
+  - Покрываемые сценарии: постраничная навигация, открытие и закрытие детального просмотра, поиск, страница 404; сетевые запросы через `page.route` vs реальное API.
+  - Структура спецификаций: inline role-based локаторы (`getByRole`, `getByLabel`) в `*.spec.ts` vs Page Object helpers (`docs/README.md` → Playwright).
+- **Decision & justification:** Выбраны прямые/inline role-based селекторы (`getByRole`, `getByLabel`) без обёрток Page Object в пользу простоты и читаемости 4 ключевых пользовательских сценариев (пагинация, открытие/закрытие деталей, поиск, 404), а запросы к API перехватываются через `page.route` для детерминированности.
+- **Concepts explained:** —
+- **TODO:** Написать E2E-тесты в `e2e/`, проверить `pnpm e2e` против собранного приложения (`pnpm build && pnpm preview`) и завершить финальную проверку.
+
+## 2026-12-22 — Шаг 5 (часть 2): E2E-тесты Playwright (Feature 9) и финальная проверка
+
+- **Did:**
+  - Реализованы 4 E2E-сценария в [`example.spec.ts`](e2e/example.spec.ts): пагинация списка (`?page=1` ↔ `?page=2`, `disabled`-состояние кнопок), открытие и закрытие карточки деталей (список остаётся видимым, query-параметры сохраняются), поиск персонажей (сброс на `page=1` и пустой результат), страница 404 для неизвестного маршрута и обработка 404 при отсутствии персонажа. Сеть перехватывается через `page.route`.
+  - Отформатирован [`example.spec.ts`](e2e/example.spec.ts), убраны inline-комментарии; пройдены `pnpm verify:harness`, `pnpm format`, `pnpm lint` (0 ошибок), `pnpm build`, `pnpm test` (29/29) и `pnpm e2e` (4/4 против собранного приложения).
+- **Options considered:** Рефакторинг длинных функций в [`example.spec.ts`](e2e/example.spec.ts:67) ради устранения предупреждений `oxlint(max-lines-per-function)` vs закрытие Feature 9 в текущем виде.
+- **Decision & justification:** Студентка решила оставить структуру [`example.spec.ts`](e2e/example.spec.ts) без дополнительного дробления, так как оставшиеся замечания `oxlint` являются некритичными предупреждениями, форматирование чистое и все 4 E2E-теста успешно проходят.
+- **Concepts explained:** —
+- **Skills used:** /e2e-review
+- **TODO:** Нет открытых задач; все ключевые решения зафиксированы и проверены. При желании — доработать визуальные стили и открыть PR в ветку `routing`.
