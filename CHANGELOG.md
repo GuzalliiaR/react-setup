@@ -39,4 +39,13 @@
 - **Decision & justification:** Минимум `quantity` — `1`, уменьшение не удаляет товар; удаление выполняется только отдельной кнопкой через `removeProductInCart`, чтобы избежать случайного удаления при кликах по `-`.
 - **Concepts explained:** Типизация `createSlice` и `PayloadAction<T>`, встроенные `selectors` в RTK, точечные подписки на примитивы.
 - **Skills used:** /explain, /state-review
-- **TODO:** Настроить `setupStore(preloadedState)`, `createListenerMiddleware`, `loadCartItems()` и типизированные хуки (`useAppDispatch`, `useAppSelector`).
+- **TODO:** Перейти к роутингу и общему лейауту.
+
+## 2026-12-25 — Конфигурация стора, персистенции и хуков
+
+- **Did:** Реализованы [`src/store/store.ts`](src/store/store.ts), [`src/store/cartListenerMiddleware.ts`](src/store/cartListenerMiddleware.ts), [`src/store/hooks.ts`](src/store/hooks.ts), [`src/store/helpers/loadCartItems.ts`](src/store/helpers/loadCartItems.ts), [`src/store/helpers/saveCartItems.ts`](src/store/helpers/saveCartItems.ts) и [`src/constants.ts`](src/constants.ts); пройдены проверки `oxlint`, `oxfmt` и `tsc --noEmit`.
+- **Options considered:** `createListenerMiddleware` vs `store.subscribe` (повторно взвешены простота настройки и фильтрация экшенов; чтение: `docs/state-management.md`).
+- **Decision & justification:** Подтверждён `createListenerMiddleware` с `isAnyOf` и фабрикой `createCartListenerMiddleware()` внутри `setupStore` — в тестах каждый вызов `setupStore` получает чистый экземпляр стора и слушателя, а `loadCartItems` безопасно валидирует данные из `localStorage` через type guards без `any`.
+- **Concepts explained:** Работа `createListenerMiddleware`, изоляция тестов через фабрику стора.
+- **Skills used:** /explain
+- **TODO:** Подключить `<Provider store={store}>`, настроить `createBrowserRouter` и общий лейаут (`Header` + `Outlet` + сводка корзины), затем реализовать каталог с `loader` и страницу корзины.
