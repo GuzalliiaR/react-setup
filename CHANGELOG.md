@@ -30,4 +30,13 @@
 - **Options considered:** `createListenerMiddleware` + `preloadedState` vs кастомный React-хук (критерии: расположение логики, rehydration при загрузке, тестирование в Vitest; чтение: `docs/state-management.md`).
 - **Decision & justification:** `createListenerMiddleware` + `preloadedState` — логика полностью изолирована в слое стора (`src/store/`), `isAnyOf` реагирует только на экшены корзины, синхронная гидратация через `setupStore` исключает мигание UI, а тесты легко изолируются через `setupStore(preloadedState)` и `localStorage.clear()`.
 - **Concepts explained:** Синхронная гидратация, изоляция тестов стора.
-- **TODO:** Создать типы и слайсы (`productsSlice`, `cartSlice`), настроить `setupStore`.
+- **TODO:** Настроить `setupStore`, `createListenerMiddleware` и типизированные хуки.
+
+## 2026-12-25 — Типы и слайсы стора (`productsSlice`, `cartSlice`)
+
+- **Did:** Созданы [`src/types/product.ts`](src/types/product.ts), [`src/store/productsSlice.ts`](src/store/productsSlice.ts) и [`src/store/cartSlice.ts`](src/store/cartSlice.ts), затем проведено ревью и правки (форма `{ items: ... }`, точечный селектор `selectItemQuantityById`, явное извлечение полей `CartProduct`).
+- **Options considered:** Поведение `decreaseProductInCart` при `quantity === 1`: удалять товар из корзины vs останавливаться на `1` и удалять только отдельной кнопкой.
+- **Decision & justification:** Минимум `quantity` — `1`, уменьшение не удаляет товар; удаление выполняется только отдельной кнопкой через `removeProductInCart`, чтобы избежать случайного удаления при кликах по `-`.
+- **Concepts explained:** Типизация `createSlice` и `PayloadAction<T>`, встроенные `selectors` в RTK, точечные подписки на примитивы.
+- **Skills used:** /explain, /state-review
+- **TODO:** Настроить `setupStore(preloadedState)`, `createListenerMiddleware`, `loadCartItems()` и типизированные хуки (`useAppDispatch`, `useAppSelector`).
