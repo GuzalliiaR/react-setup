@@ -49,3 +49,12 @@
 - **Concepts explained:** Работа `createListenerMiddleware`, изоляция тестов через фабрику стора.
 - **Skills used:** /explain
 - **TODO:** Подключить `<Provider store={store}>`, настроить `createBrowserRouter` и общий лейаут (`Header` + `Outlet` + сводка корзины), затем реализовать каталог с `loader` и страницу корзины.
+
+## 2026-12-26 — Роутинг и общий лейаут
+
+- **Did:** Подключён `<Provider store={store}>` в [`src/main.tsx`](src/main.tsx), настроен `createBrowserRouter` и массив маршрутов в [`src/router.tsx`](src/router.tsx), созданы [`src/layouts/RootLayout.tsx`](src/layouts/RootLayout.tsx), [`src/components/RouteError.tsx`](src/components/RouteError.tsx) и каркасы страниц `Catalog`, `Cart`, `NotFound`; проверки `oxlint`, `oxfmt` и `tsc --noEmit` пройдены без ошибок.
+- **Options considered:** Редирект с `/` на `/catalog` через `<Navigate to="/catalog" replace />` + вложенные относительные маршруты и `ErrorBoundary`.
+- **Decision & justification:** Студент вынес `routers` в отдельный модуль [`src/router.tsx`](src/router.tsx), добавил `RouteError` для обработки ошибок маршрутов и каркасную разметку страниц; осталось поправить ссылку `NavLink` на `/catalog` и подготовить фабрику маршрутов/лоадера для инъекции `store` в тестах.
+- **Concepts explained:** Вложенные маршруты, `Outlet`, `ErrorBoundary`.
+- **Skills used:** /routing-review
+- **TODO:** Реализовать загрузчик и страницу каталога (`loader` + `productsSlice` + добавление в корзину), затем страницу корзины, сводку и выбор `Context vs Store` для темы.
