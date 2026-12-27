@@ -1,3 +1,6 @@
+import ItemInCart from '../../components/ItemInCart/ItemInCart';
+import styles from './Cart.module.css';
+
 export default function Cart() {
   const products = [
     {
@@ -12,29 +15,13 @@ export default function Cart() {
   ];
 
   return (
-    <section>
-      <h2>Cart</h2>
+    <section className={styles.section}>
+      <h2 className={styles.title}>Cart</h2>
       <div>
-        <ul>
+        <ul className={styles.list}>
           {products.map((item) => (
             <li key={item.product.id}>
-              <article>
-                <img src={item.product.image} alt="" />
-                <h3>{item.product.title}</h3>
-                <div className="change-quantity">
-                  <button type="button" aria-label="decrease">
-                    -
-                  </button>
-                  <span>{item.quantity}</span>
-                  <button type="button" aria-label="increase">
-                    +
-                  </button>
-                </div>
-                <output>{item.product.price * item.quantity} $</output>
-                <button type="button" aria-label="remove item">
-                  ✕
-                </button>
-              </article>
+              <ItemInCart item={item} />
             </li>
           ))}
         </ul>

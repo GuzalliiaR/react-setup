@@ -8,7 +8,7 @@ import RootLayout from './layouts/RootLayout';
 import Catalog from './pages/Catalog/Catalog';
 import Cart from './pages/Cart/Cart';
 import NotFound from './pages/NotFound/NotFound';
-import RouteError from './components/RouteError';
+import RouteError from './components/RouteError/RouteError';
 import { store, type AppStore } from './store/store';
 import { getProducts } from './api/products';
 import type { Product } from './types/product';
@@ -19,7 +19,11 @@ export function createRoutes(appStore: AppStore): RouteObject[] {
     {
       path: '/',
       Component: RootLayout,
-      HydrateFallback: () => <div className="spinner" aria-label="Loading" />,
+      HydrateFallback: () => (
+        <div className="spinner-wrapper">
+          <div className="spinner" aria-label="Loading" />
+        </div>
+      ),
       ErrorBoundary: RouteError,
       children: [
         { index: true, element: <Navigate to="/catalog" replace /> },
