@@ -58,3 +58,11 @@
 - **Concepts explained:** Вложенные маршруты, `Outlet`, `ErrorBoundary`.
 - **Skills used:** /routing-review
 - **TODO:** Реализовать загрузчик и страницу каталога (`loader` + `productsSlice` + добавление в корзину), затем страницу корзины, сводку и выбор `Context vs Store` для темы.
+
+## 2026-12-27 — Страница каталога, загрузчик и карточка товара
+
+- **Did:** Вынесена фабрика маршрутов `createRoutes(appStore)` в [`src/router.tsx`](src/router.tsx), реализован [`src/api/products.ts`](src/api/products.ts) с поддержкой `AbortSignal` и обработкой ошибок, подключён `loader` каталога (проверяющий кэш в `productsSlice`), обновлена [`src/pages/Catalog/Catalog.tsx`](src/pages/Catalog/Catalog.tsx), создан [`src/components/ProductCard/ProductCard.tsx`](src/components/ProductCard/ProductCard.tsx) с точечной подпиской `selectItemQuantityById`, а в [`src/layouts/RootLayout.tsx`](src/layouts/RootLayout.tsx) исправлен `NavLink` и добавлен индикатор загрузки `useNavigation`. Проверки `oxlint`, `oxfmt` и `tsc --noEmit` пройдены без ошибок.
+- **Options considered:** Чтение `selectCartItems` в `Catalog` с пробросом `quantity` пропсом vs точечная подписка `selectItemQuantityById` внутри `ProductCard`.
+- **Decision & justification:** Вынесена отдельная карточка `ProductCard` с подпиской на примитив `number` через `selectItemQuantityById` — при изменении корзины `Catalog` и остальные карточки не перерисовываются.
+- **Concepts explained:** Частичные обновления (partial updates) и изоляция ре-рендеров через селекторы примитивов.
+- **TODO:** Подключить страницу корзины [`src/pages/Cart/Cart.tsx`](src/pages/Cart/Cart.tsx) к стору, добавить сводку корзины (Cart Summary) в `RootLayout`, затем перейти к выбору `Context vs Store` для темы.

@@ -1,6 +1,11 @@
+import { useNavigation } from 'react-router';
 import { NavLink, Outlet } from 'react-router';
+import styles from './RootLayout.module.css';
 
 export default function RootLayout() {
+  const navigation = useNavigation();
+  const isNavigating = navigation.state === 'loading';
+
   return (
     <>
       <header>
@@ -27,8 +32,8 @@ export default function RootLayout() {
         </nav>
       </header>
 
-      <main>
-        <Outlet />
+      <main className={isNavigating ? styles['main-loading'] : ''}>
+        {isNavigating ? <div className="spinner" aria-label="Loading" /> : <Outlet />}
       </main>
     </>
   );
