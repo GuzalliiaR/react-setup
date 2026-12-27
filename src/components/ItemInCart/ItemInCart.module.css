@@ -70,14 +70,19 @@
     color 0.15s ease;
 }
 
-.quantity-button:hover {
+.quantity-button:not(:disabled):hover {
   background-color: var(--color-surface);
   color: var(--color-accent);
 }
 
-.quantity-button:focus-visible {
+.quantity-button:not(:disabled):focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.quantity-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .quantity {

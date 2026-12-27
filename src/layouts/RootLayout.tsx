@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigation } from 'react-router';
 import styles from './RootLayout.module.css';
+import CartSummary from '../components/CartSummary/CartSummary';
 
 const getNavLinkClassName = ({ isActive }: { isActive: boolean }) =>
   isActive ? `${styles['nav-link']} ${styles['nav-link-active']}` : styles['nav-link'];
@@ -38,6 +39,7 @@ export default function RootLayout() {
         ) : (
           <Outlet />
         )}
+        <CartSummary />
       </main>
     </>
   );

@@ -66,3 +66,12 @@
 - **Decision & justification:** Вынесена отдельная карточка `ProductCard` с подпиской на примитив `number` через `selectItemQuantityById` — при изменении корзины `Catalog` и остальные карточки не перерисовываются.
 - **Concepts explained:** Частичные обновления (partial updates) и изоляция ре-рендеров через селекторы примитивов.
 - **TODO:** Подключить страницу корзины [`src/pages/Cart/Cart.tsx`](src/pages/Cart/Cart.tsx) к стору, добавить сводку корзины (Cart Summary) в `RootLayout`, затем перейти к выбору `Context vs Store` для темы.
+
+## 2026-12-27 — Страница корзины и сводка корзины (`CartSummary`)
+
+- **Did:** Реализованы [`src/pages/Cart/Cart.tsx`](src/pages/Cart/Cart.tsx) (пустое состояние, список позиций, итог и `clearCart`), [`src/components/ItemInCart/ItemInCart.tsx`](src/components/ItemInCart/ItemInCart.tsx) (управление количеством с блокировкой `-` при `quantity <= 1` и удаление позиции) и [`src/components/CartSummary/CartSummary.tsx`](src/components/CartSummary/CartSummary.tsx) в [`src/layouts/RootLayout.tsx`](src/layouts/RootLayout.tsx); обновлён смоук-тест [`src/App.test.tsx`](src/App.test.tsx). Проверки `vitest`, `oxlint`, `oxfmt` и `tsc --noEmit` пройдены.
+- **Options considered:** Отдельный компонент `ItemInCart` и `CartSummary` с подпиской на `selectCartTotalCount` / `selectCartTotalPrice`.
+- **Decision & justification:** Корзина и сводка подключены к Redux-стору через типизированные хуки и селекторы; при ревью отмечены замечания по связке `App` с синглтон-роутером в тестах и форматированию подытога.
+- **Concepts explained:** Причина ошибки отсутствующего Redux-контекста в тесте (`<Provider>`).
+- **Skills used:** /review
+- **TODO:** Устранить замечания ревью (`ItemInCart` округление, изоляция роутера/стора в тестах), затем разобрать решение `Context vs Store` и реализовать тему.
