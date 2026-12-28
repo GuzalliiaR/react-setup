@@ -120,7 +120,7 @@
 ## 2026-12-28 — Финальная проверка и готовность к деплою
 
 - **Did:** Удалён `e2e/example.spec.ts`, в [`e2e/shop.spec.ts`](e2e/shop.spec.ts) добавлен тест `persists cart across navigation and reload on /cart` и обновлены проверки `Total price:`. Пройдены все проверки: `pnpm test` (51/51), `pnpm e2e` (5/5), `pnpm lint`, `pnpm format`, `pnpm build` и `pnpm verify:harness`.
-- **TODO:** Задеплоить приложение и открыть PR из `state-management_GuzalliiaR` в `state-management` с живой ссылкой в описании.
+- **TODO:** Нет — приложение задеплоено (`https://guzalliiar.github.io/react-setup/state-management/`), PR из `state-management_GuzalliiaR` в `state-management` открыт и оформлен.
 
 ## 2026-12-28 — Выбор Context vs Store для темы и корзины (Feature 6)
 
