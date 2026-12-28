@@ -75,3 +75,11 @@
 - **Concepts explained:** Причина ошибки отсутствующего Redux-контекста в тесте (`<Provider>`).
 - **Skills used:** /review
 - **TODO:** Устранить замечания ревью (`ItemInCart` округление, изоляция роутера/стора в тестах), затем разобрать решение `Context vs Store` и реализовать тему.
+
+## 2026-12-28 — Выбор Context vs Store для темы и корзины (Feature 6)
+
+- **Did:** Исправлены замечания по округлению в `ItemInCart` и доступности в `CartSummary`; зафиксировано письменное обоснование разделения `Theme` (Context) и `Cart` (Store).
+- **Options considered:** React Context vs Redux Toolkit store для темы (критерии: частота изменений, количество потребителей, отсутствие выборочных подписок в Context; чтение: `docs/context-api.md`).
+- **Decision & justification:** Тема размещается в React Context, так как меняется редко, читается небольшим числом потребителей и перерисовка всех потребителей при смене темы оправдана; корзина остаётся в Redux-сторе, так как меняется часто и требует точечных подписок разных компонентов (`CartSummary`, `ProductCard`, `Cart`) без лишних ре-рендеров.
+- **Concepts explained:** Отсутствие selective subscriptions в Context API.
+- **TODO:** Реализовать `ThemeContext` / `ThemeProvider`, переключатель темы в шапке и CSS-переменные для светлой/тёмной тем.
