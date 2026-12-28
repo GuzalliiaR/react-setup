@@ -102,6 +102,26 @@
 - **Did:** Написаны 14 тестовых файлов (51 тест) на Vitest + RTL: стор (`cartSlice`, `productsSlice`, `store`, `loadCartItems`, `saveCartItems`), API (`products.ts`), `ThemeContext` / `ThemeToggle`, компоненты (`ProductCard`, `CartSummary`, `ItemInCart`) и страницы/маршруты (`Catalog`, `Cart`, `router`, `App`). Проверено покрытие через `pnpm coverage`: 100% Statements, 97.01% Branches, 100% Functions, 100% Lines; `oxlint`, `oxfmt` и `tsc --noEmit` пройдены без ошибок.
 - **TODO:** Определить стратегию E2E-тестирования (Playwright) и написать спеки в `e2e/`.
 
+## 2026-12-28 — Стратегия E2E-тестирования (Feature 9)
+
+- **Did:** Определены и зафиксированы сценарии, изоляция и стратегия работы с сетью для E2E-тестов Playwright.
+- **Options considered:** Прямые доступные локаторы vs Page Object; реальный API vs перехват `page.route` (критерии: объём сценариев, изоляция `localStorage`, стабильность и детерминированность в CI; чтение: `docs/README.md` → Playwright / Mock APIs).
+- **Decision & justification:** Покрываются добавление в корзину и обновление сводки, навигация в корзину с изменением количества/удалением/очисткой, персистенция после `page.reload()` и переключение темы с сохранением. Используются прямые доступные локаторы (`getByRole`, `getByText`, `within`) из-за компактного набора тестов, чистый контекст браузера на каждый тест и `page.route` для стаба `fakestoreapi.com` ради детерминированности и независимости от внешней сети.
+- **Concepts explained:** Нет (студент самостоятельно сформулировал решение по всем критериям).
+- **Skills used:** /e2e-review
+- **TODO:** По желанию поправить мелкие замечания ревью в `e2e/` (убрать зависимость от реальной сети в `e2e/example.spec.ts`), задеплоить приложение и открыть PR в ветку `state-management`.
+
+## 2026-12-28 — Написание и проверка E2E-тестов (Feature 9)
+
+- **Did:** Написаны E2E-тесты в [`e2e/shop.spec.ts`](e2e/shop.spec.ts) (4 сценария: добавление в корзину и обновление сводки, навигация и управление количеством/удалением/очисткой в корзине, персистенция после `page.reload()`, переключение и сохранение темы) с моком `fakestoreapi.com/products` через `page.route`. Пройдены `pnpm e2e` (5 passed против production-сборки), `pnpm lint`, `pnpm format`, `tsc --noEmit` и `verify:harness`.
+- **Skills used:** /e2e-review
+- **TODO:** Устранить замечания ревью: удалить `e2e/example.spec.ts`, добавить сценарий перезагрузки на `/cart` и обратной навигации, ослабить хрупкие текстовые проверки.
+
+## 2026-12-28 — Финальная проверка и готовность к деплою
+
+- **Did:** Удалён `e2e/example.spec.ts`, в [`e2e/shop.spec.ts`](e2e/shop.spec.ts) добавлен тест `persists cart across navigation and reload on /cart` и обновлены проверки `Total price:`. Пройдены все проверки: `pnpm test` (51/51), `pnpm e2e` (5/5), `pnpm lint`, `pnpm format`, `pnpm build` и `pnpm verify:harness`.
+- **TODO:** Задеплоить приложение и открыть PR из `state-management_GuzalliiaR` в `state-management` с живой ссылкой в описании.
+
 ## 2026-12-28 — Выбор Context vs Store для темы и корзины (Feature 6)
 
 - **Did:** Исправлены замечания по округлению в `ItemInCart` и доступности в `CartSummary`; зафиксировано письменное обоснование разделения `Theme` (Context) и `Cart` (Store).
