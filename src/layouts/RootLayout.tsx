@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigation } from 'react-router';
 import styles from './RootLayout.module.css';
 import CartSummary from '../components/CartSummary/CartSummary';
+import ThemeToggle from '../components/ThemeToggle/ThemeToggle';
 
 const getNavLinkClassName = ({ isActive }: { isActive: boolean }) =>
   isActive ? `${styles['nav-link']} ${styles['nav-link-active']}` : styles['nav-link'];
@@ -14,20 +15,23 @@ export default function RootLayout() {
       <header className={styles.header}>
         <div className={styles['header-inner']}>
           <h1 className={styles.brand}>Mini-shop</h1>
-          <nav>
-            <ul className={styles['nav-list']}>
-              <li>
-                <NavLink to="/catalog" className={getNavLinkClassName}>
-                  Catalog
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/cart" className={getNavLinkClassName}>
-                  Cart
-                </NavLink>
-              </li>
-            </ul>
-          </nav>
+          <div className={styles['toggle-container']}>
+            <ThemeToggle />
+            <nav>
+              <ul className={styles['nav-list']}>
+                <li>
+                  <NavLink to="/catalog" className={getNavLinkClassName}>
+                    Catalog
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink to="/cart" className={getNavLinkClassName}>
+                    Cart
+                  </NavLink>
+                </li>
+              </ul>
+            </nav>
+          </div>
         </div>
       </header>
 

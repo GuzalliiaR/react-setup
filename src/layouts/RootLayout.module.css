@@ -26,6 +26,12 @@
   letter-spacing: -0.01em;
 }
 
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .nav-list {
   display: flex;
   align-items: center;

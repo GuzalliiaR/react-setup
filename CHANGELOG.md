@@ -82,4 +82,17 @@
 - **Options considered:** React Context vs Redux Toolkit store для темы (критерии: частота изменений, количество потребителей, отсутствие выборочных подписок в Context; чтение: `docs/context-api.md`).
 - **Decision & justification:** Тема размещается в React Context, так как меняется редко, читается небольшим числом потребителей и перерисовка всех потребителей при смене темы оправдана; корзина остаётся в Redux-сторе, так как меняется часто и требует точечных подписок разных компонентов (`CartSummary`, `ProductCard`, `Cart`) без лишних ре-рендеров.
 - **Concepts explained:** Отсутствие selective subscriptions в Context API.
+
+## 2026-12-28 — Реализация ThemeContext, ThemeToggle и стилей тем
+
+- **Did:** Реализованы [`src/context/ThemeContext.tsx`](src/context/ThemeContext.tsx) (`ThemeProvider` с `useMemo`, `useCallback`, чтением/сохранением в `localStorage` и установкой `data-theme` на `<html>` в `useEffect`), [`src/components/ThemeToggle/ThemeToggle.tsx`](src/components/ThemeToggle/ThemeToggle.tsx), подключение в [`src/App.tsx`](src/App.tsx) и [`src/layouts/RootLayout.tsx`](src/layouts/RootLayout.tsx), а также CSS-переменные светлой/тёмной тем в [`src/index.css`](src/index.css).
+- **Skills used:** /state-review
+- **TODO:** Спланировать и написать unit-тесты (Vitest + RTL) для стора, `ThemeContext` и компонентов, затем перейти к E2E-тестам (Playwright).
+
+## 2026-12-28 — Выбор Context vs Store для темы и корзины (Feature 6)
+
+- **Did:** Исправлены замечания по округлению в `ItemInCart` и доступности в `CartSummary`; зафиксировано письменное обоснование разделения `Theme` (Context) и `Cart` (Store).
+- **Options considered:** React Context vs Redux Toolkit store для темы (критерии: частота изменений, количество потребителей, отсутствие выборочных подписок в Context; чтение: `docs/context-api.md`).
+- **Decision & justification:** Тема размещается в React Context, так как меняется редко, читается небольшим числом потребителей и перерисовка всех потребителей при смене темы оправдана; корзина остаётся в Redux-сторе, так как меняется часто и требует точечных подписок разных компонентов (`CartSummary`, `ProductCard`, `Cart`) без лишних ре-рендеров.
+- **Concepts explained:** Отсутствие selective subscriptions в Context API.
 - **TODO:** Реализовать `ThemeContext` / `ThemeProvider`, переключатель темы в шапке и CSS-переменные для светлой/тёмной тем.
