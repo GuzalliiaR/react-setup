@@ -89,6 +89,19 @@
 - **Skills used:** /state-review
 - **TODO:** Спланировать и написать unit-тесты (Vitest + RTL) для стора, `ThemeContext` и компонентов, затем перейти к E2E-тестам (Playwright).
 
+## 2026-12-28 — Стратегия Unit-тестирования (Feature 8)
+
+- **Did:** Определена и зафиксирована стратегия unit- и интеграционных тестов на Vitest + React Testing Library.
+- **Options considered:** Изолированное тестирование редьюсеров/селекторов и хелперов без рендера vs рендер компонентов; мокирование `fetch` и изоляция `setupStore` + `createMemoryRouter` (чтение: `docs/README.md` → Vitest / RTL).
+- **Decision & justification:** Чистые функции (`cartSlice`, `productsSlice`, `loadCartItems`, `saveCartItems`, `createCartListenerMiddleware`) тестируются без React-дерева; UI-компоненты (`ProductCard`, `CartSummary`, `Cart`, `ItemInCart`, `Catalog`) — через RTL + `userEvent`; `ThemeContext` и `ThemeToggle` — с очисткой `localStorage` и `data-theme` перед каждым тестом; API мокается через `vi.spyOn(globalThis, 'fetch')`, а роутер и стор в тестах изолируются через `setupStore()` и `createMemoryRouter(createRoutes(testStore))`.
+- **Concepts explained:** Нет (студент самостоятельно сформулировал стратегию по всем трём критериям).
+- **TODO:** Написать unit-тесты и проверить покрытие через `pnpm coverage` (порог ≥ 80% statements).
+
+## 2026-12-28 — Unit- и интеграционные тесты (Feature 8)
+
+- **Did:** Написаны 14 тестовых файлов (51 тест) на Vitest + RTL: стор (`cartSlice`, `productsSlice`, `store`, `loadCartItems`, `saveCartItems`), API (`products.ts`), `ThemeContext` / `ThemeToggle`, компоненты (`ProductCard`, `CartSummary`, `ItemInCart`) и страницы/маршруты (`Catalog`, `Cart`, `router`, `App`). Проверено покрытие через `pnpm coverage`: 100% Statements, 97.01% Branches, 100% Functions, 100% Lines; `oxlint`, `oxfmt` и `tsc --noEmit` пройдены без ошибок.
+- **TODO:** Определить стратегию E2E-тестирования (Playwright) и написать спеки в `e2e/`.
+
 ## 2026-12-28 — Выбор Context vs Store для темы и корзины (Feature 6)
 
 - **Did:** Исправлены замечания по округлению в `ItemInCart` и доступности в `CartSummary`; зафиксировано письменное обоснование разделения `Theme` (Context) и `Cart` (Store).
