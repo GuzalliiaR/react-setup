@@ -1,5 +1,5 @@
 import { Link, useLocation, useParams } from 'react-router';
-import type { Character } from '../../types/character';
+import type { Character } from '../../../../types/character';
 import styles from './itemsList.module.css';
 
 type ItemsListProps = { characters: Character[] };

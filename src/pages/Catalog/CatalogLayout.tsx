@@ -1,7 +1,7 @@
 import { useLoaderData, Outlet, useNavigation, useLocation } from 'react-router';
-import { ItemsList } from '../../pages/Catalog/ItemsList';
-import { Pagination } from '../../pages/Catalog/Pagination';
-import { SearchInput } from '../../pages/Catalog/SearchInput';
+import { ItemsList } from './components/ItemsList/ItemsList';
+import { Pagination } from './components/Pagination/Pagination';
+import { SearchInput } from './components/SearchInput/SearchInput';
 import { itemsLoader } from './loaders/itemsLoader';
 
 export const CatalogLayout = () => {

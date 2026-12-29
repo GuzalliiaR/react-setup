@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider, type LoaderFunctionArgs } from 'react-router';
 import { ItemDetail } from './ItemDetail';
 import { detailLoader } from './loaders/detailLoader';
-import type { Character } from '../../../types/character';
+import type { Character } from '../../../../types/character';
 
 const mockCharacter: Character = {
   id: 1,
