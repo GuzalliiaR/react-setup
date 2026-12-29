@@ -6,18 +6,17 @@ import { itemsLoader } from './loaders/itemsLoader';
 
 export const CatalogLayout = () => {
   const data = useLoaderData<typeof itemsLoader>();
-  const navigation = useNavigation();
+  const { state, location } = useNavigation();
   const locationCurrent = useLocation();
 
   const isDetailLoading =
-    navigation.state === 'loading' &&
-    navigation.location.pathname.startsWith('/character/') &&
-    navigation.location.pathname !== locationCurrent.pathname;
+    state === 'loading' &&
+    location.pathname.startsWith('/character/') &&
+    location.pathname !== locationCurrent.pathname;
   const isListLoading =
-    navigation.state === 'loading' &&
-    (navigation.location.pathname === '/' ||
-      navigation.location.pathname.startsWith('/character/')) &&
-    navigation.location.search !== locationCurrent.search;
+    state === 'loading' &&
+    (location.pathname === '/' || location.pathname.startsWith('/character/')) &&
+    location.search !== locationCurrent.search;
 
   return (
     <>
