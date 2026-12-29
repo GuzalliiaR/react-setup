@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from 'react-router';
-import { itemsLoader } from './CatalogLayout';
-import type { Characters } from '../types/character';
+import { itemsLoader } from './loaders/itemsLoader';
+import type { Characters } from '../../types/character';
 
 const mockCharacters: Characters = {
   info: { count: 2, pages: 1, next: null, prev: null },

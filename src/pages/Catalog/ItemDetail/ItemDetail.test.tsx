@@ -1,8 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider, type LoaderFunctionArgs } from 'react-router';
-import { ItemDetail, detailLoader } from './ItemDetail';
-import type { Character } from '../../types/character';
+import { ItemDetail } from './ItemDetail';
+import { detailLoader } from './loaders/detailLoader';
+import type { Character } from '../../../types/character';
 
 const mockCharacter: Character = {
   id: 1,
