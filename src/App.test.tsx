@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { routes } from './App';
+import { routes } from './router';
 import type { Character, Characters } from './types/character';
 
 const rick: Character = {
