@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import About from './About';
+import { About } from './About';
 
 describe('About', () => {
   it('отображает информацию об авторе и учебной программе с внешними ссылками', () => {

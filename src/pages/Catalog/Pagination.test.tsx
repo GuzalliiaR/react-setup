@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import Pagination from './Pagination';
+import { Pagination } from './Pagination';
 import type { CharactersInfo } from '../../types/character';
 
-function renderPagination(pageInfo: CharactersInfo, initialUrl = '/?page=2&search=rick') {
+const renderPagination = (pageInfo: CharactersInfo, initialUrl = '/?page=2&search=rick') => {
   const router = createMemoryRouter(
     [
       {
@@ -17,7 +17,7 @@ function renderPagination(pageInfo: CharactersInfo, initialUrl = '/?page=2&searc
 
   render(<RouterProvider router={router} />);
   return { router };
-}
+};
 
 describe('Pagination', () => {
   beforeEach(() => {

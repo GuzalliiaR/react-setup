@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import RouteError from './RouteError';
+import { RouteError } from './RouteError';
 
 describe('RouteError - Response', () => {
   it('отображает статус и сообщение об ошибке в случае выброса Response', async () => {
@@ -53,13 +53,13 @@ describe('RouteError - Response', () => {
   });
 });
 
-function ErrorThrower(): null {
+const ErrorThrower = (): null => {
   throw new Error('Network failure');
-}
+};
 
-function StringThrower(): null {
+const StringThrower = (): null => {
   throw 'unexpected failure';
-}
+};
 
 describe('RouteError - Error', () => {
   it('выводит общий заголовок и сообщение при выброси ошибки Error', () => {

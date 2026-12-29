@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider, type LoaderFunctionArgs } from 'react-router';
-import ItemDetail, { detailLoader } from './ItemDetail';
+import { ItemDetail, detailLoader } from './ItemDetail';
 import type { Character } from '../../types/character';
 
 const mockCharacter: Character = {
@@ -17,7 +17,7 @@ const mockCharacter: Character = {
   url: 'https://rickandmortyapi.com/api/character/1',
 };
 
-function createDetailLoaderArgs(id?: string): LoaderFunctionArgs {
+const createDetailLoaderArgs = (id?: string): LoaderFunctionArgs => {
   const url = `http://localhost/character/${id ?? ''}`;
   return {
     request: new Request(url),
@@ -25,7 +25,7 @@ function createDetailLoaderArgs(id?: string): LoaderFunctionArgs {
     context: undefined,
     url: new URL(url),
   } as unknown as LoaderFunctionArgs;
-}
+};
 
 describe('detailLoader', () => {
   afterEach(() => {

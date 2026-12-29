@@ -40,7 +40,7 @@ const page1Response: Characters = {
   results: [rick, morty],
 };
 
-function mockFetchByUrl(overrides?: Record<string, Response | (() => Response)>) {
+const mockFetchByUrl = (overrides?: Record<string, Response | (() => Response)>) => {
   return vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
     const url =
       typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
@@ -60,7 +60,7 @@ function mockFetchByUrl(overrides?: Record<string, Response | (() => Response)>)
 
     return Promise.resolve(new Response(null, { status: 404 }));
   });
-}
+};
 
 beforeEach(() => {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});

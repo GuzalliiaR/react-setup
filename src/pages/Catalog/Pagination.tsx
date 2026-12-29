@@ -3,7 +3,7 @@ import type { CharactersInfo } from '../../types/character';
 
 type PaginationProps = { pageInfo: CharactersInfo };
 
-export default function Pagination({ pageInfo }: PaginationProps) {
+export const Pagination = ({ pageInfo }: PaginationProps) => {
   const { count, pages, next, prev } = pageInfo;
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -38,4 +38,4 @@ export default function Pagination({ pageInfo }: PaginationProps) {
       </button>
     </nav>
   );
-}
+};

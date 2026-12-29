@@ -5,10 +5,10 @@ export type CharactersQuery = {
   name: string | null;
 };
 
-export async function getCharacters(
+export const getCharacters = async (
   query: CharactersQuery,
   signal?: AbortSignal,
-): Promise<Characters> {
+): Promise<Characters> => {
   const { page, name } = query;
 
   const params = new URLSearchParams({ page });
@@ -29,9 +29,9 @@ export async function getCharacters(
 
   const characters: Characters = await response.json();
   return characters;
-}
+};
 
-export async function getCharacterById(id: number, signal?: AbortSignal): Promise<Character> {
+export const getCharacterById = async (id: number, signal?: AbortSignal): Promise<Character> => {
   const response = await fetch(`https://rickandmortyapi.com/api/character/${id}`, { signal });
 
   if (response.status === 404) {
@@ -42,4 +42,4 @@ export async function getCharacterById(id: number, signal?: AbortSignal): Promis
 
   const character: Character = await response.json();
   return character;
-}
+};

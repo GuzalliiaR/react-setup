@@ -6,12 +6,12 @@ import {
   useLocation,
   type LoaderFunctionArgs,
 } from 'react-router';
-import ItemsList from '../pages/Catalog/ItemsList';
-import Pagination from '../pages/Catalog/Pagination';
-import SearchInput from '../pages/Catalog/SearchInput';
+import { ItemsList } from '../pages/Catalog/ItemsList';
+import { Pagination } from '../pages/Catalog/Pagination';
+import { SearchInput } from '../pages/Catalog/SearchInput';
 import { getCharacters } from '../api/characters';
 
-export async function itemsLoader({ request }: LoaderFunctionArgs) {
+export const itemsLoader = async ({ request }: LoaderFunctionArgs) => {
   const url = new URL(request.url);
   const page = url.searchParams.get('page');
   const name = url.searchParams.get('search');
@@ -26,9 +26,9 @@ export async function itemsLoader({ request }: LoaderFunctionArgs) {
 
   const characters = await getCharacters({ page, name }, request.signal);
   return characters;
-}
+};
 
-export default function CatalogLayout() {
+export const CatalogLayout = () => {
   const data = useLoaderData<typeof itemsLoader>();
   const navigation = useNavigation();
   const locationCurrent = useLocation();
@@ -60,4 +60,4 @@ export default function CatalogLayout() {
       <aside>{isDetailLoading ? <p>Loading character information...</p> : <Outlet />}</aside>
     </>
   );
-}
+};

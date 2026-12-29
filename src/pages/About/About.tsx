@@ -1,4 +1,4 @@
-export default function About() {
+export const About = () => {
   return (
     <section>
       <h2>Information about the author</h2>
@@ -22,4 +22,4 @@ export default function About() {
       </p>
     </section>
   );
-}
+};

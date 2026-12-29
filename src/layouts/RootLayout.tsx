@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router';
 
-export default function RootLayout() {
+export const RootLayout = () => {
   const { pathname } = useLocation();
   const isCatalogActive = pathname === '/' || pathname.startsWith('/character');
 
@@ -33,4 +33,4 @@ export default function RootLayout() {
       </main>
     </>
   );
-}
+};

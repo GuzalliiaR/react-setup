@@ -1,7 +1,7 @@
 import { type Page } from '@playwright/test';
 import { rick, morty, summer, beth } from '../fixtures/character';
 
-export async function mockCharactersApi(page: Page) {
+export const mockCharactersApi = async (page: Page) => {
   await page.route('https://rickandmortyapi.com/api/character**', async (route) => {
     const url = new URL(route.request().url());
 
@@ -85,4 +85,4 @@ export async function mockCharactersApi(page: Page) {
       body: JSON.stringify({ error: 'Character not found' }),
     });
   });
-}
+};

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import NotFound from './NotFound';
+import { NotFound } from './NotFound';
 
 describe('NotFound', () => {
   it('выдает сообщение 404 и при переходе по ссылке возвращает пользователя в каталог', async () => {

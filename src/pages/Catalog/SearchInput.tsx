@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from 'react';
 import { useSearchParams } from 'react-router';
 
-export default function SearchInput() {
+export const SearchInput = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const urlSearch = searchParams.get('search') ?? '';
 
@@ -43,4 +43,4 @@ export default function SearchInput() {
       </form>
     </search>
   );
-}
+};

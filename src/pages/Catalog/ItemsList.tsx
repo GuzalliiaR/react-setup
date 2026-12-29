@@ -4,7 +4,7 @@ import styles from './itemsList.module.css';
 
 type ItemsListProps = { characters: Character[] };
 
-export default function ItemsList({ characters }: ItemsListProps) {
+export const ItemsList = ({ characters }: ItemsListProps) => {
   const { search } = useLocation();
   const { id } = useParams();
 
@@ -25,4 +25,4 @@ export default function ItemsList({ characters }: ItemsListProps) {
       ))}
     </ul>
   );
-}
+};

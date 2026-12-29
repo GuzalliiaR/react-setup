@@ -1,6 +1,6 @@
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
 
-export default function RouteError() {
+export const RouteError = () => {
   const error = useRouteError();
 
   if (isRouteErrorResponse(error)) {
@@ -22,4 +22,4 @@ export default function RouteError() {
       <Link to="/">Return to the list of characters</Link>
     </section>
   );
-}
+};

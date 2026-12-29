@@ -7,7 +7,7 @@ const mockCharacters: Characters = {
   results: [],
 };
 
-function createLoaderArgs(url: string): LoaderFunctionArgs {
+const createLoaderArgs = (url: string): LoaderFunctionArgs => {
   return {
     request: new Request(url),
     params: {},
@@ -16,7 +16,7 @@ function createLoaderArgs(url: string): LoaderFunctionArgs {
     pattern: '/',
     unstable_pattern: '/',
   } as unknown as LoaderFunctionArgs;
-}
+};
 
 afterEach(() => {
   vi.restoreAllMocks();

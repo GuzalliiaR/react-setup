@@ -2,7 +2,7 @@ import { useLoaderData, useNavigate, useLocation, type LoaderFunctionArgs } from
 import { getCharacterById } from '../../api/characters';
 import type { Character } from '../../types/character';
 
-export async function detailLoader({ request, params }: LoaderFunctionArgs): Promise<Character> {
+export const detailLoader = async ({ request, params }: LoaderFunctionArgs): Promise<Character> => {
   const id = Number(params.id);
   if (!Number.isInteger(id) || id < 1) {
     throw new Response('Invalid character ID', { status: 404 });
@@ -10,9 +10,9 @@ export async function detailLoader({ request, params }: LoaderFunctionArgs): Pro
 
   const character = await getCharacterById(id, request.signal);
   return character;
-}
+};
 
-export default function ItemDetail() {
+export const ItemDetail = () => {
   const data = useLoaderData<typeof detailLoader>();
   const { search } = useLocation();
   const navigate = useNavigate();
@@ -32,4 +32,4 @@ export default function ItemDetail() {
       </button>
     </article>
   );
-}
+};

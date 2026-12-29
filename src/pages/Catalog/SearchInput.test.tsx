@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider, type LoaderFunctionArgs } from 'react-router';
-import SearchInput from './SearchInput';
+import { SearchInput } from './SearchInput';
 
 describe('SearchInput', () => {
   it('инициализирует входные данные из параметра поиска URL и запускает loader с обрезанным запросом при отправке', async () => {

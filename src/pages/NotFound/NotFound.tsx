@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-export default function NotFound() {
+export const NotFound = () => {
   return (
     <section>
       <h2>Error 404</h2>
@@ -9,4 +9,4 @@ export default function NotFound() {
       <Link to="/">Return to the “List of Characters” page</Link>
     </section>
   );
-}
+};
