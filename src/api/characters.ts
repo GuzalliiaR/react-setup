@@ -1,9 +1,9 @@
 import type { Characters, Character } from '../types/character';
 
-export interface CharactersQuery {
+export type CharactersQuery = {
   page: string;
   name: string | null;
-}
+};
 
 export async function getCharacters(
   query: CharactersQuery,

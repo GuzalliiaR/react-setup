@@ -1,16 +1,16 @@
-export interface CharactersInfo {
+export type CharactersInfo = {
   count: number;
   pages: number;
   next: string | null;
   prev: string | null;
-}
+};
 
-export interface ApiLocation {
+export type ApiLocation = {
   name: string;
   url: string;
-}
+};
 
-export interface Character {
+export type Character = {
   id: number;
   name: string;
   status: 'Alive' | 'Dead' | 'unknown';
@@ -21,9 +21,9 @@ export interface Character {
   location: ApiLocation;
   image: string;
   url: string;
-}
+};
 
-export interface Characters {
+export type Characters = {
   info: CharactersInfo;
   results: Character[];
-}
+};
