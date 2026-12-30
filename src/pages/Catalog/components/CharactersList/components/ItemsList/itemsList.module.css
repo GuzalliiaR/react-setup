@@ -1,0 +1,51 @@
+.list {
+  margin-top: 30px;
+}
+
+.listItem {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  column-gap: 10px;
+
+  padding: 10px;
+  margin-bottom: 15px;
+  cursor: pointer;
+
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.highlight {
+  border-color: #ff9800;
+}
+
+.listItem:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 20px rgba(0, 0, 0, 0.14);
+}
+
+.listItem:active {
+  transform: translateY(-1px) scale(0.985);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  transition-duration: 0.08s;
+}
+
+.listItem img {
+  width: 150px;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+
+.listItem:hover img {
+  transform: scale(1.04);
+}
+
+.listItem:active img {
+  transform: scale(1.01);
+  transition-duration: 0.08s;
+}
