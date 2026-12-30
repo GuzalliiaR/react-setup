@@ -6,6 +6,10 @@ export const ItemDetail = () => {
   const { search } = useLocation();
   const navigate = useNavigate();
 
+  const handleCloseDetail = () => {
+    navigate(`/${search}`);
+  };
+
   return (
     <article>
       <p>id: {id}</p>
@@ -16,7 +20,7 @@ export const ItemDetail = () => {
       <p>Gender: {gender}</p>
       <img src={image} alt={name} />
 
-      <button type="button" onClick={() => navigate(`/${search}`)}>
+      <button type="button" onClick={handleCloseDetail}>
         Close detail
       </button>
     </article>
