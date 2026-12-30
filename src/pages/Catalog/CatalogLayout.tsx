@@ -1,11 +1,8 @@
-import { useLoaderData, Outlet, useNavigation, useLocation } from 'react-router';
-import { ItemsList } from './components/ItemsList/ItemsList';
-import { Pagination } from './components/Pagination/Pagination';
+import { Outlet, useNavigation, useLocation } from 'react-router';
 import { SearchInput } from './components/SearchInput/SearchInput';
-import { itemsLoader } from './loaders/itemsLoader';
+import { CharactersList } from './components/CharactersList/CharactersList';
 
 export const CatalogLayout = () => {
-  const data = useLoaderData<typeof itemsLoader>();
   const { state, location } = useNavigation();
   const locationCurrent = useLocation();
 
@@ -22,14 +19,7 @@ export const CatalogLayout = () => {
     <>
       <section>
         <SearchInput />
-        {isListLoading ? (
-          <p>Loading the list...</p>
-        ) : (
-          <>
-            <ItemsList characters={data.results} />
-            <Pagination pageInfo={data.info} />
-          </>
-        )}
+        {isListLoading ? <p>Loading the list...</p> : <CharactersList />}
       </section>
 
       <aside>{isDetailLoading ? <p>Loading character information...</p> : <Outlet />}</aside>

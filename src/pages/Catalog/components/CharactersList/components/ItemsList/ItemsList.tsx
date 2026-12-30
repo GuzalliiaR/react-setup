@@ -1,4 +1,4 @@
-import type { Character } from '../../../../types/character';
+import type { Character } from '../../../../../../types/character';
 import { ItemList } from './components/ItemList';
 import styles from './itemsList.module.css';
 

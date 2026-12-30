@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router';
-import type { CharactersInfo } from '../../../../types/character';
+import type { CharactersInfo } from '../../../../../../types/character';
 
 type PaginationProps = { pageInfo: CharactersInfo };
 

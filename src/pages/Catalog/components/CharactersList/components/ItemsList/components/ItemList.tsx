@@ -1,6 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router';
-import { PATHS } from '../../../../../constants/paths';
-import type { Character } from '../../../../../types/character';
+import { PATHS } from '../../../../../../../constants/paths';
+import type { Character } from '../../../../../../../types/character';
 import styles from '../itemsList.module.css';
 
 export const ItemList = ({ item }: { item: Character }) => {
