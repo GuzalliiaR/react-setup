@@ -1,4 +1,5 @@
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
+import { PATHS } from '../../constants/paths';
 
 export const RouteError = () => {
   const error = useRouteError();
@@ -8,7 +9,7 @@ export const RouteError = () => {
       <section>
         <h2>Error {error.status}</h2>
         <p>{typeof error.data === 'string' ? error.data : error.statusText}</p>
-        <Link to="/">Return to the list of characters</Link>
+        <Link to={PATHS.home}>Return to the list of characters</Link>
       </section>
     );
   }
@@ -19,7 +20,7 @@ export const RouteError = () => {
     <section>
       <h2>Something went wrong</h2>
       <p>{message}</p>
-      <Link to="/">Return to the list of characters</Link>
+      <Link to={PATHS.home}>Return to the list of characters</Link>
     </section>
   );
 };

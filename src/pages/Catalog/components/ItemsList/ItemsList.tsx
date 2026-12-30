@@ -1,6 +1,7 @@
 import { Link, useLocation, useParams } from 'react-router';
 import type { Character } from '../../../../types/character';
 import styles from './itemsList.module.css';
+import { PATHS } from '../../../../constants/paths';
 
 type ItemsListProps = { characters: Character[] };
 
@@ -15,7 +16,7 @@ export const ItemsList = ({ characters }: ItemsListProps) => {
       {characters.map((item) => (
         <li key={item.id}>
           <Link
-            to={`/character/${item.id}${search}`}
+            to={`${PATHS.characterPrefix}/${item.id}${search}`}
             className={`${styles.listItem} ${Number(id) === item.id ? styles.highlight : ''}`}
           >
             <img src={item.image} alt="" />

@@ -7,10 +7,11 @@ import { NotFound } from './pages/NotFound/NotFound';
 import { ItemDetail } from './pages/Catalog/components/ItemDetail/ItemDetail';
 import { detailLoader } from './pages/Catalog/components/ItemDetail/loaders/detailLoader';
 import { RouteError } from './components/RouteError/RouteError';
+import { PATHS } from './constants/paths';
 
 export const routes: RouteObject[] = [
   {
-    path: '/',
+    path: PATHS.home,
     Component: RootLayout,
     ErrorBoundary: RouteError,
     children: [
@@ -20,15 +21,15 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, Component: null },
           {
-            path: 'character/:id',
+            path: PATHS.characterDetail,
             Component: ItemDetail,
             loader: detailLoader,
             ErrorBoundary: RouteError,
           },
         ],
       },
-      { path: 'about', Component: About },
-      { path: '*', Component: NotFound },
+      { path: PATHS.about, Component: About },
+      { path: PATHS.pageNotFound, Component: NotFound },
     ],
   },
 ];
